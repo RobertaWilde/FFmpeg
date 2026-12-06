@@ -92,6 +92,12 @@ endif
 
 FATE_API-$(CONFIG_AVCODEC) += $(FATE_API_LIBAVCODEC-yes)
 FATE_API-$(CONFIG_AVFORMAT) += $(FATE_API_LIBAVFORMAT-yes)
+FATE_API-$(CONFIG_FRAMERHYTHM_FILTER) += fate-api-frame-rhythm
+
+fate-api-frame-rhythm: $(APITESTSDIR)/api-frame-rhythm-test$(EXESUF)
+fate-api-frame-rhythm: CMD = run $(APITESTSDIR)/api-frame-rhythm-test$(EXESUF)
+fate-api-frame-rhythm: CMP = null
+
 FATE_API = $(FATE_API-yes)
 
 FATE-yes += $(FATE_API) $(FATE_API_SAMPLES)

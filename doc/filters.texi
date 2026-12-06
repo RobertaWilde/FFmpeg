@@ -15148,6 +15148,73 @@ Example:
 ffmpeg -i input.mp4 -vf vqe_amf=attenuation=0.4 -c:v hevc_amf output.mp4
 @end example
 
+@section framerhythm
+
+Drop frames according to an even frame-rhythm quota while weighting each
+frame by its picture type and measured motion. Unlike fixed-stride frame
+dropping, keyframes are protected by default and low-importance frames in each
+rhythm interval are preferred.
+
+The filter plans one explicit decision table for every planning window before
+passing retained frames to the output. Each table row contains the frame index,
+timestamp, frame type, keyframe flag, normalized motion, weighted importance,
+rhythm slot, drop flag and decision reason. When @option{record} is set, the
+same table is written as CSV (the default) or JSON Lines.
+
+This filter does not modify frame pixels or timestamps. When the desired result
+is a lower-frame-rate file rather than a filtered stream with gaps, use
+@code{-fps_mode passthrough} so the CLI does not duplicate retained frames back
+to the input rate.
+
+This filter accepts the following options:
+@table @option
+@item fps
+Target frame rate used to derive the dropped fraction as
+@code{1 - fps / source_fps}. The default is @code{0}, which disables
+rate-derived quota and uses @option{drop_ratio}. A zero or unknown source rate
+falls back to @option{drop_ratio}.
+
+@item drop_ratio
+Fraction of frames to select for dropping when @option{fps} is zero or cannot
+be derived. The range is 0 to 1 and the default is 0.25. A value of 0 keeps
+every frame.
+
+@item type_weight
+Weight of the frame-type importance term. Higher values make I/key frames more
+expensive to drop relative to P/B frames. Default is 1.
+
+@item motion_weight
+Weight of the normalized motion term. Higher values protect frames with larger
+inter-frame motion. Default is 1.
+
+@item protect_keyframes
+Prevent keyframes from becoming drop candidates. Default is enabled. If disabled,
+keyframes still receive the highest type importance and are only selected when
+the rhythm quota cannot be satisfied from lower-importance frames.
+
+@item window
+Number of input frames in one planning table. The final partial window is
+flushed at end of stream. Default is 30.
+
+@item record
+Path to the decision record file.
+
+@item record_format
+Record format: @code{csv} (default) or @code{json}.
+@end table
+
+Examples:
+
+@example
+# Drop about 25% of frames, protect keyframes, and write the CSV decision table.
+ffmpeg -i action.mp4 -vf framerhythm=drop_ratio=0.25:record=rhythm.csv \
+       -fps_mode passthrough -c:v libx264 output.mp4
+
+# Derive the quota for a 30 fps source and a 22.5 fps target, using JSONL.
+ffmpeg -i input.mkv -vf framerhythm=fps=22.5:record_format=json:record=rhythm.jsonl \
+       -fps_mode passthrough -c:v libx264 output.mkv
+@end example
+
 @section framestep
 
 Select one frame every N-th frame.
