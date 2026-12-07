@@ -86,6 +86,10 @@ fate-filter-apad: tests/data/asynth-44100-2.wav
 fate-filter-apad: SRC = $(TARGET_PATH)/tests/data/asynth-44100-2.wav
 fate-filter-apad: CMD = framecrc -i $(SRC) -af apad=pad_len=10
 
+FATE_AFILTER-$(call ALLYES, LAVFI_INDEV SINE_FILTER ASELECT_FILTER APLC_FILTER PCM_S16LE_ENCODER NULL_MUXER) += fate-filter-aplc-gap
+fate-filter-aplc-gap: CMD = run $(FFMPEG) -nostdin -hide_banner -f lavfi -i "sine=frequency=220:sample_rate=48000:duration=2" -af "aselect=lt(n\,20)+gte(n\,30),aplc=strength=0.9" -c:a pcm_s16le -f null -
+fate-filter-aplc-gap: CMP = null
+
 FATE_AFILTER-$(call FILTERDEMDECENCMUX, ANEQUALIZER ARESAMPLE, WAV, PCM_S16LE, PCM_S16LE, WAV) += fate-filter-anequalizer
 fate-filter-anequalizer: tests/data/asynth-44100-2.wav
 fate-filter-anequalizer: tests/data/filtergraphs/anequalizer

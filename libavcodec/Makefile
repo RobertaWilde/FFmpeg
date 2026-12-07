@@ -32,6 +32,7 @@ OBJS = ac3_parser.o                                                     \
        allcodecs.o                                                      \
        avcodec.o                                                        \
        avdct.o                                                          \
+       audio_plc.o                                                      \
        packet.o                                                         \
        bitstream.o                                                      \
        bitstreamfilter.o                                                \

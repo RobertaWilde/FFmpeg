@@ -72,6 +72,7 @@ extern const FFFilter ff_af_apad;
 extern const FFFilter ff_af_aperms;
 extern const FFFilter ff_af_aphaser;
 extern const FFFilter ff_af_aphaseshift;
+extern const FFFilter ff_af_aplc;
 extern const FFFilter ff_af_apsnr;
 extern const FFFilter ff_af_apsyclip;
 extern const FFFilter ff_af_apulsator;

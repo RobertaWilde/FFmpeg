@@ -2939,6 +2939,80 @@ Default value is 8.
 
 This filter supports the all above options as @ref{commands}.
 
+@section aplc
+Perform packet-loss concealment for audio packets.
+
+The filter keeps a bounded history of packed signed 16-bit audio and
+records one decision row for every packet in an explicit table. Lost
+packets are detected either by the frame metadata key selected by
+@option{marker_key} or by gaps between frame timestamps when
+@option{detect_gaps} is enabled. For each loss run, the filter first
+continues the recent periodic waveform at an estimated pitch period. If
+pitch continuation is disabled or unavailable, it uses a fourth-order
+forward prediction model. When no useful audio history exists or the
+recent signal is silence, it inserts silence instead. The
+@option{strength} option scales the generated interpolation between
+silence and full-amplitude concealment.
+
+The filter accepts the following options:
+
+@table @option
+@item strength
+Set concealment strength from 0 (silence) to 1 (full interpolation).
+Default is @code{1}.
+
+@item max_lost_packets
+Set the maximum number of consecutive lost packets that are
+interpolated before falling back to silence. Allowed range is 1 to
+10000. Default is @code{10}.
+
+@item pitch_min
+Set the minimum pitch period in samples. Allowed range is 1 to 2048.
+Default is @code{32}.
+
+@item pitch_max
+Set the maximum pitch period in samples. Allowed range is 16 to 4096.
+Default is @code{1024}.
+
+@item silence_threshold
+Set the mean absolute amplitude at or below which a loss is treated as
+part of a silence segment. Allowed range is 0 to 32767. Default is
+@code{64}.
+
+@item pitch
+Enable pitch-period continuation. Default is enabled.
+
+@item prediction
+Enable fourth-order forward prediction as a fallback when pitch
+continuation is unavailable or disabled. Default is enabled.
+
+@item detect_gaps
+Insert concealed packets for timestamp gaps caused by missing packets.
+Default is enabled.
+
+@item marker_key
+Set the frame metadata key whose nonzero value marks an unusable
+packet. Default is @code{lavfi.aplc.lost}.
+
+@item record
+Write the per-packet decision table as CSV to the named file. The
+columns are @code{packet_index}, @code{pts_us}, @code{lost},
+@code{source}, @code{source_name}, @code{conceal_samples},
+@code{conceal_duration_us}, @code{pitch_period},
+@code{strength_permille} and @code{mean_abs}.
+@end table
+
+The following example skips ten 1024-sample frames after the first
+twenty frames of a 48 kHz sine stream, lets @code{aplc} fill the
+timestamp gap with pitch continuation at strength 0.9 and writes the
+decision table to @file{aplc-table.csv}:
+
+@example
+ffmpeg -f lavfi -i "sine=frequency=220:sample_rate=48000:duration=2" \
+  -af "aselect='lt(n,20)+gte(n,30)',aplc=strength=0.9:record=aplc-table.csv" \
+  -c:a pcm_s16le aplc-output.wav
+@end example
+
 @section apsnr
 Measure Audio Peak Signal-to-Noise Ratio.
 
