@@ -11812,6 +11812,127 @@ ffmpeg -init_hw_device d3d12va=d3d12 -filter_hw_device d3d12 -i input.ts \
 
 @end itemize
 
+@section deintguard
+
+Motion-aware software deinterlacer with an explicit pre-filter decision table
+and comb-residual assessment. It emits one progressive frame for each input
+frame and is intended for sources where a simple weave or fixed parity
+interpolation leaves comb teeth in moving regions.
+
+For every frame, the filter constructs a decision row before rendering. The
+required logical table is:
+
+@table @asis
+@item Frame
+Input frame sequence index and presentation timestamp.
+
+@item Field order
+Resolved order: @code{progressive}, @code{tff}, @code{bff}, or
+@code{unknown} for the internal analysis state.
+
+@item Motion
+Normalized luma temporal difference in permille, from @code{0} (no sampled
+change) to @code{1000}.
+
+@item Method
+Selected processing method: @code{passthrough}, @code{weave},
+@code{adaptive}, or @code{spatial}.
+@end table
+
+The decision also records the marker order, motion-detected order, order
+confidence, comb density before filtering, comb density after filtering,
+decision reason and number of active reconstruction blocks. When
+@option{record} is set, the table is written as CSV (default) or JSON Lines.
+The same values are attached to output frames as @code{deintguard.*} metadata.
+
+Field-order handling combines frame flags and motion:
+
+@itemize
+@item Frames without the interlaced flag are treated as progressive and passed
+through.
+@item A marked TFF/BFF order is used as the marker order. Motion-based
+cross-field distances are still calculated and recorded.
+@item With @code{order=auto} and no usable marker, cross-field temporal
+comparison decides TFF or BFF when the margin is sufficiently confident.
+@item If the order remains unknown or motion evidence is inconclusive, TFF is
+used as the deterministic top-field-first fallback.
+@item Explicit @code{order=tff} or @code{order=bff} overrides automatic
+resolution for interlaced content.
+@end itemize
+
+Processing is selected before pixels are modified:
+
+@itemize
+@item @code{passthrough}: progressive input, or a frame marked interlaced but
+without the comb signature expected from interlaced fields (for example, a
+progressive file incorrectly marked as interlaced).
+@item @code{weave}: motion is at or below @option{motion_low}; the original
+field pair is retained because temporal mismatch is negligible.
+@item @code{adaptive}: moderate comb/motion; 16x16 (or
+@option{block_size}) blocks with comb evidence reconstruct only the
+non-priority field lines by vertical interpolation.
+@item @code{spatial}: comb density is at or above @option{comb_high}; all
+lines of the non-priority field are reconstructed from the priority field.
+@end itemize
+
+For TFF, the top/even rows are the priority field and odd rows are
+reconstructed. For BFF, the bottom/odd rows are the priority field and even
+rows are reconstructed. The comb metric uses the same vertical
+@code{[1 -3 4 -3 1]} high-pass test and adjacent-row contrast used by
+comb detectors, evaluated on a sparse grid for low overhead. The after-filter
+score is the residual comb assessment.
+
+The analysis is sampled and reconstruction only touches active blocks; the
+core decision and rendering loops are bounded linear passes over planar
+luma/chroma samples. The API test includes a 1080p performance check used to
+project the 3-minute budget for one hour of 30 fps video.
+
+The filter accepts the following options:
+
+@table @option
+@item order
+Field-order policy: @code{auto} (default), @code{tff}, or @code{bff}.
+
+@item motion_low
+Motion permille at or below which a low-motion weave is selected. Default is
+@code{12}.
+
+@item comb_low
+Comb-density permille below which a marked interlaced frame is considered
+clean or incorrectly marked progressive. Default is @code{120}.
+
+@item comb_high
+Comb-density permille at or above which full priority-field spatial
+reconstruction is selected. Default is @code{350}.
+
+@item block_size
+Block size for local adaptive reconstruction, from 4 to 64. Default is
+@code{16}.
+
+@item record
+Path to the decision-table file.
+
+@item record_format
+Record format: @code{csv} (default) or @code{json}.
+@end table
+
+Examples:
+
+@example
+# Analyze and deinterlace, writing the required frame/order/motion/method table.
+ffmpeg -i interlaced-action.mp4 -vf deintguard=record=deint-decisions.csv \
+       -c:v libx264 -crf 18 deinterlaced.mp4
+
+# Force top-field priority and emit JSON Lines decisions.
+ffmpeg -i field-order-unknown.mkv \
+       -vf deintguard=order=tff:record_format=json:record=deint.jsonl \
+       -c:v libx264 deinterlaced.mp4
+
+# A progressive source incorrectly tagged as TFF is detected and passed through.
+ffmpeg -i progressive-but-marked-interlaced.mov \
+       -vf setfield=tff,deintguard=record=mislabeled.csv -f null -
+@end example
+
 @section dejudder
 
 Remove judder produced by partially interlaced telecined content.

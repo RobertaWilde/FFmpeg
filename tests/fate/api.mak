@@ -92,6 +92,11 @@ endif
 
 FATE_API-$(CONFIG_AVCODEC) += $(FATE_API_LIBAVCODEC-yes)
 FATE_API-$(CONFIG_AVFORMAT) += $(FATE_API_LIBAVFORMAT-yes)
+FATE_API-$(CONFIG_DEINTGUARD_FILTER) += fate-api-deint-guard
+
+fate-api-deint-guard: $(APITESTSDIR)/api-deint-guard-test$(EXESUF)
+fate-api-deint-guard: CMD = run $(APITESTSDIR)/api-deint-guard-test$(EXESUF)
+fate-api-deint-guard: CMP = null
 FATE_API = $(FATE_API-yes)
 
 FATE-yes += $(FATE_API) $(FATE_API_SAMPLES)

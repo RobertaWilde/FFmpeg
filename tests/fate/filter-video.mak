@@ -33,6 +33,9 @@ FATE_YADIF-$(call FILTERDEMDEC, YADIF SCALE, MPEGTS, MPEG2VIDEO) += fate-filter-
 fate-filter-yadif10: CMD = framecrc -ec 0 -flags bitexact -idct simple -i $(TARGET_SAMPLES)/mpeg2/mpeg2_field_encoding.ts -flags bitexact -pix_fmt yuv420p10le -frames:v 30 -vf scale,format=yuv420p10,yadif=0,scale
 fate-filter-yadif16: CMD = framecrc -ec 0 -flags bitexact -idct simple -i $(TARGET_SAMPLES)/mpeg2/mpeg2_field_encoding.ts -flags bitexact -pix_fmt yuv420p16le -frames:v 30 -vf scale,format=yuv420p16,yadif=0,scale
 
+FATE_FILTER-$(call FILTERFRAMECRC, DEINTGUARD SETFIELD TESTSRC2) += fate-filter-deintguard-progressive-marked
+fate-filter-deintguard-progressive-marked: CMD = framecrc -flags bitexact -lavfi testsrc2=s=160x120:r=30:d=1,format=yuv420p,setfield=tff,deintguard -frames:v 10
+
 FATE_FILTER_SAMPLES-yes += $(FATE_YADIF-yes)
 
 FATE_W3FDIF += fate-filter-w3fdif-simple

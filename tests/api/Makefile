@@ -13,6 +13,7 @@ APITESTPROGS-yes += api-seek api-dump-stream-meta
 APITESTPROGS-$(call DEMDEC, H263, H263) += api-band
 APITESTPROGS-$(HAVE_THREADS) += api-threadmessage
 APITESTPROGS-$(CONFIG_AVCODEC) += api-enc-info
+APITESTPROGS-$(CONFIG_DEINTGUARD_FILTER) += api-deint-guard
 APITESTPROGS-$(CONFIG_PCM_S16LE_DECODER) += api-skip-samples
 APITESTPROGS-$(CONFIG_QTRLE_DECODER) += api-qtrle-palette
 APITESTPROGS-$(call ALLYES, H261_ENCODER H261_PARSER) += api-enc-parser
