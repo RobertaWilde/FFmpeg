@@ -37,6 +37,33 @@ fate-ffmpeg-color-tags fate-ffmpeg-color-tags-primaries fate-ffmpeg-color-tags-u
     "-show_entries stream=color_primaries,color_transfer -of default=nw=1"
 FATE_FFMPEG_FFPROBE += $(FATE_FFMPEG_FFPROBE-yes)
 
+FATE_FFMPEG-$(call ALLYES, TESTSRC2_FILTER FORMAT_FILTER SETPARAMS_FILTER SCALE_FILTER \
+    LAVFI_INDEV WRAPPED_AVFRAME_DECODER RAWVIDEO_ENCODER NULL_MUXER) += \
+    fate-ffmpeg-color-matrix
+fate-ffmpeg-color-matrix: CMD = \
+    { echo CASE: missing; ffmpeg -hide_banner -f lavfi -i \
+       testsrc2=s=720x576:r=25:d=0.04,format=yuv420p,setparams=colorspace=unknown \
+       -target_color_matrix bt709 -c:v rawvideo -f null -; \
+       echo CASE: mismatch; ffmpeg -hide_banner -f lavfi -i \
+       testsrc2=s=720x576:r=25:d=0.04,format=yuv420p,setparams=colorspace=bt709 \
+       -target_color_matrix bt601 -c:v rawvideo -f null -; \
+       echo CASE: zero; ffmpeg -hide_banner -f lavfi -i \
+       testsrc2=s=720x576:r=25:d=0.04,format=yuv420p,setparams=colorspace=gbr \
+       -target_color_matrix bt709 -c:v rawvideo -f null -; \
+       echo CASE: already-target; ffmpeg -hide_banner -f lavfi -i \
+       testsrc2=s=720x576:r=25:d=0.04,format=yuv420p,setparams=colorspace=bt709 \
+       -target_color_matrix bt709 -c:v rawvideo -f null -; \
+       echo CASE: one-hour; ffmpeg -hide_banner -f lavfi -i \
+       testsrc2=s=720x576:r=1:d=3600,format=yuv420p,setparams=colorspace=unknown \
+       -target_color_matrix bt709 -frames:v 1 -c:v rawvideo -f null -; \
+       echo CASE: strict; ffmpeg -hide_banner -f lavfi -i \
+       testsrc2=s=720x576:r=25:d=0.04,format=yuv420p,setparams=colorspace=bt709 \
+       -color_matrix auto -color_matrix_strict 1 -c:v rawvideo -f null - \
+       >/dev/null 2>&1 && echo unexpected-success || echo strict-rejected; } 2>&1 | \
+    sed -n -e /Color.matrix.conversion.plan:/p -e /^stream/p \
+        -e /^0:0/p -e /^CASE:/p -e /^Color.matrix.performance:/p \
+        -e /^strict/p -e /^unexpected/p
+
 FATE_FFMPEG-$(if $(CONFIG_SMALL),no,$(call ALLYES, TESTSRC2_FILTER SCALE_FILTER FORMAT_FILTER LAVFI_INDEV WRAPPED_AVFRAME_DECODER RAWVIDEO_ENCODER NULL_MUXER)) += fate-ffmpeg-print-graphs-compact
 fate-ffmpeg-print-graphs-compact: CMD = ffmpeg -f lavfi -i testsrc2=s=64x64:r=25:d=0.08 -filter_complex "[0:v]scale=32:32,format=yuv420p[v]" -map "[v]" -c:v rawvideo -print_graphs_file - -print_graphs_format compact -f null -
 

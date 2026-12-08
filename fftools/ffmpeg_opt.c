@@ -535,6 +535,168 @@ static int opt_stats_period(void *optctx, const char *opt, const char *arg)
     return 0;
 }
 
+static int color_matrix_parse_bool(const char *arg, int *value)
+{
+    if (!av_strcasecmp(arg, "1") || !av_strcasecmp(arg, "yes") ||
+        !av_strcasecmp(arg, "true") || !av_strcasecmp(arg, "on")) {
+        *value = 1;
+        return 0;
+    }
+    if (!av_strcasecmp(arg, "0") || !av_strcasecmp(arg, "no") ||
+        !av_strcasecmp(arg, "false") || !av_strcasecmp(arg, "off")) {
+        *value = 0;
+        return 0;
+    }
+
+    av_log(NULL, AV_LOG_ERROR, "Invalid boolean value '%s'.\n", arg);
+    return AVERROR(EINVAL);
+}
+
+static int color_matrix_valid_override(enum ColorMatrixMode mode)
+{
+    return mode == COLOR_MATRIX_AUTO ||
+           mode == COLOR_MATRIX_BT601 ||
+           mode == COLOR_MATRIX_BT709 ||
+           mode == COLOR_MATRIX_BT2020;
+}
+
+static int opt_color_matrix(void *optctx, const char *opt, const char *arg)
+{
+    char *copy, *token, *saveptr = NULL;
+    int ret = 0;
+
+    if (!av_strcasecmp(arg, "auto")) {
+        color_matrix_config.source  = COLOR_MATRIX_AUTO;
+        color_matrix_config.target  = COLOR_MATRIX_AUTO;
+        color_matrix_config.enabled = 1;
+        color_matrix_config.convert = 1;
+        return 0;
+    }
+    if (!av_strcasecmp(arg, "off") || !av_strcasecmp(arg, "none")) {
+        color_matrix_config.enabled = 0;
+        color_matrix_config.convert = 0;
+        return 0;
+    }
+
+    copy = av_strdup(arg);
+    if (!copy)
+        return AVERROR(ENOMEM);
+
+    token = av_strtok(copy, ":,", &saveptr);
+    while (token) {
+        char *value = strchr(token, '=');
+        enum ColorMatrixMode mode;
+
+        if (value) {
+            *value++ = '\0';
+            if (ff_color_matrix_from_name(value, &mode) < 0) {
+                av_log(NULL, AV_LOG_ERROR,
+                       "Invalid color matrix '%s' in '%s'.\n", value, arg);
+                ret = AVERROR(EINVAL);
+                break;
+            }
+
+            if (!av_strcasecmp(token, "in") || !av_strcasecmp(token, "source") ||
+                !av_strcasecmp(token, "src")) {
+                if (!color_matrix_valid_override(mode)) {
+                    av_log(NULL, AV_LOG_ERROR,
+                           "Invalid source color matrix '%s'.\n", value);
+                    ret = AVERROR(EINVAL);
+                    break;
+                }
+                color_matrix_config.source = mode;
+            } else if (!av_strcasecmp(token, "out") || !av_strcasecmp(token, "target") ||
+                       !av_strcasecmp(token, "dst")) {
+                if (!color_matrix_valid_override(mode)) {
+                    av_log(NULL, AV_LOG_ERROR,
+                           "Invalid target color matrix '%s'.\n", value);
+                    ret = AVERROR(EINVAL);
+                    break;
+                }
+                color_matrix_config.target = mode;
+            } else {
+                av_log(NULL, AV_LOG_ERROR,
+                       "Invalid color matrix key '%s'; expected in= or out=.\n", token);
+                ret = AVERROR(EINVAL);
+                break;
+            }
+        } else {
+            if (ff_color_matrix_from_name(token, &mode) < 0) {
+                av_log(NULL, AV_LOG_ERROR, "Invalid color matrix '%s'.\n", token);
+                ret = AVERROR(EINVAL);
+                break;
+            }
+            if (!color_matrix_valid_override(mode)) {
+                av_log(NULL, AV_LOG_ERROR,
+                       "Invalid target color matrix '%s'.\n", token);
+                ret = AVERROR(EINVAL);
+                break;
+            }
+            color_matrix_config.target = mode;
+        }
+
+        token = av_strtok(NULL, ":,", &saveptr);
+    }
+
+    av_free(copy);
+    if (ret < 0)
+        return ret;
+
+    color_matrix_config.enabled = 1;
+    color_matrix_config.convert = 1;
+    return 0;
+}
+
+static int opt_color_matrix_source(void *optctx, const char *opt, const char *arg)
+{
+    enum ColorMatrixMode mode;
+
+    if (ff_color_matrix_from_name(arg, &mode) < 0 ||
+        !color_matrix_valid_override(mode)) {
+        av_log(NULL, AV_LOG_ERROR, "Invalid source color matrix '%s'.\n", arg);
+        return AVERROR(EINVAL);
+    }
+
+    color_matrix_config.source  = mode;
+    color_matrix_config.enabled = 1;
+    color_matrix_config.convert = 1;
+    return 0;
+}
+
+static int opt_color_matrix_target(void *optctx, const char *opt, const char *arg)
+{
+    enum ColorMatrixMode mode;
+
+    if (ff_color_matrix_from_name(arg, &mode) < 0 ||
+        !color_matrix_valid_override(mode)) {
+        av_log(NULL, AV_LOG_ERROR, "Invalid target color matrix '%s'.\n", arg);
+        return AVERROR(EINVAL);
+    }
+
+    color_matrix_config.target  = mode;
+    color_matrix_config.enabled = 1;
+    color_matrix_config.convert = 1;
+    return 0;
+}
+
+static int opt_color_matrix_report(void *optctx, const char *opt, const char *arg)
+{
+    int ret = color_matrix_parse_bool(arg, &color_matrix_config.report);
+
+    if (ret >= 0 && color_matrix_config.report)
+        color_matrix_config.enabled = 1;
+    return ret;
+}
+
+static int opt_color_matrix_strict(void *optctx, const char *opt, const char *arg)
+{
+    int ret = color_matrix_parse_bool(arg, &color_matrix_config.strict);
+
+    if (ret >= 0 && color_matrix_config.strict)
+        color_matrix_config.enabled = 1;
+    return ret;
+}
+
 static int opt_audio_codec(void *optctx, const char *opt, const char *arg)
 {
     OptionsContext *o = optctx;
@@ -1713,6 +1875,34 @@ const OptionDef options[] = {
         { .func_arg = opt_target },
         "specify target file type (\"vcd\", \"svcd\", \"dvd\", \"dv\" or \"dv50\" "
         "with optional prefixes \"pal-\", \"ntsc-\" or \"film-\")", "type" },
+    { "color_matrix",           OPT_TYPE_FUNC, OPT_FUNC_ARG | OPT_VIDEO | OPT_EXPERT,
+        { .func_arg = opt_color_matrix },
+        "select and normalize the color matrix ('auto', 'off', a target matrix, "
+        "or 'in=...:out=...')", "matrix" },
+    { "color_matrix_in",        OPT_TYPE_FUNC, OPT_FUNC_ARG | OPT_VIDEO | OPT_EXPERT,
+        { .func_arg = opt_color_matrix_source },
+        "override the input color matrix ('auto' or 'bt601'/'bt709'/'bt2020')", "matrix" },
+    { "in_color_matrix",        OPT_TYPE_FUNC, OPT_FUNC_ARG | OPT_VIDEO | OPT_EXPERT,
+        { .func_arg = opt_color_matrix_source },
+        "alias for -color_matrix_in", "matrix" },
+    { "target_color_matrix",    OPT_TYPE_FUNC, OPT_FUNC_ARG | OPT_VIDEO | OPT_EXPERT,
+        { .func_arg = opt_color_matrix_target },
+        "set the target color matrix ('auto' or 'bt601'/'bt709'/'bt2020')", "matrix" },
+    { "color_matrix_target",    OPT_TYPE_FUNC, OPT_FUNC_ARG | OPT_VIDEO | OPT_EXPERT,
+        { .func_arg = opt_color_matrix_target },
+        "alias for -target_color_matrix", "matrix" },
+    { "color_matrix_out",       OPT_TYPE_FUNC, OPT_FUNC_ARG | OPT_VIDEO | OPT_EXPERT,
+        { .func_arg = opt_color_matrix_target },
+        "alias for -target_color_matrix", "matrix" },
+    { "out_color_matrix",       OPT_TYPE_FUNC, OPT_FUNC_ARG | OPT_VIDEO | OPT_EXPERT,
+        { .func_arg = opt_color_matrix_target },
+        "alias for -target_color_matrix", "matrix" },
+    { "color_matrix_report",    OPT_TYPE_FUNC, OPT_FUNC_ARG | OPT_VIDEO | OPT_EXPERT,
+        { .func_arg = opt_color_matrix_report },
+        "enable/disable the color matrix conversion table", "bool" },
+    { "color_matrix_strict",    OPT_TYPE_FUNC, OPT_FUNC_ARG | OPT_VIDEO | OPT_EXPERT,
+        { .func_arg = opt_color_matrix_strict },
+        "reject contradictory or invalid color matrix metadata", "bool" },
     { "frame_drop_threshold",   OPT_TYPE_FLOAT, OPT_EXPERT,
         { &frame_drop_threshold },
         "frame drop threshold", "" },

@@ -1,0 +1,27 @@
+CASE: missing
+Color matrix conversion plan:
+stream              inferred matrix  target matrix  converted
+0:0                 bt601            bt709         yes
+Color matrix performance: pass.
+CASE: mismatch
+Color matrix conversion plan:
+stream              inferred matrix  target matrix  converted
+0:0                 bt709            bt601         yes
+Color matrix performance: pass.
+CASE: zero
+Color matrix conversion plan:
+stream              inferred matrix  target matrix  converted
+0:0                 bt601            bt709         yes
+Color matrix performance: pass.
+CASE: already-target
+Color matrix conversion plan:
+stream              inferred matrix  target matrix  converted
+0:0                 bt709            bt709         no
+Color matrix performance: pass.
+CASE: one-hour
+Color matrix conversion plan:
+stream              inferred matrix  target matrix  converted
+0:0                 bt601            bt709         yes
+Color matrix performance: pass.
+CASE: strict
+strict-rejected

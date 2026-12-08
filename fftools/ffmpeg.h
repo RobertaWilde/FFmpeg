@@ -248,6 +248,30 @@ typedef struct OptionsContext {
     int depth;
 } OptionsContext;
 
+enum ColorMatrixMode {
+    COLOR_MATRIX_AUTO    = -1,
+    COLOR_MATRIX_NONE    = 0,
+    COLOR_MATRIX_BT601,
+    COLOR_MATRIX_BT709,
+    COLOR_MATRIX_BT2020,
+    COLOR_MATRIX_RGB,
+    COLOR_MATRIX_UNKNOWN,
+};
+
+typedef struct ColorMatrixConfig {
+    enum ColorMatrixMode source;
+    enum ColorMatrixMode target;
+    int enabled;
+    int convert;
+    int report;
+    int strict;
+} ColorMatrixConfig;
+
+extern ColorMatrixConfig color_matrix_config;
+
+int ff_color_matrix_from_name(const char *name, enum ColorMatrixMode *mode);
+const char *ff_color_matrix_name(enum ColorMatrixMode mode);
+
 enum IFilterFlags {
     IFILTER_FLAG_AUTOROTATE     = (1 << 0),
     IFILTER_FLAG_REINIT         = (1 << 1),

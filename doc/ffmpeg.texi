@@ -1272,6 +1272,95 @@ specified output @var{pts} in AV_TIME_BASE units.
 The pseudo-option @var{force_reinit} ensures the encoder is fully reinitialized
 instead of simply reconfigured.
 
+@item -color_matrix @var{spec} (@emph{global})
+Select, validate, and optionally convert the YUV color matrix before the
+user-supplied filterchain is built.
+
+@var{spec} can be:
+@table @samp
+@item auto
+Infer the source matrix for every video stream and infer the target matrix
+from the output.
+
+@item off
+@itemx none
+Disable color matrix planning and conversion.
+
+@item @var{matrix}
+A target matrix, with the source matrix inferred. @var{matrix} can be
+@code{bt601}, @code{bt709}, or @code{bt2020}.
+
+@item in=@var{matrix}:out=@var{matrix}
+Set the source and target matrices explicitly. Either side can also be
+@code{auto}. The separator may be @code{:} or @code{,}.
+@end table
+
+@item -color_matrix_in @var{matrix} (@emph{global})
+@itemx -in_color_matrix @var{matrix}
+Override the source matrix. Accepted values are @code{auto}, @code{bt601},
+@code{bt709}, and @code{bt2020}. This is useful when the input metadata is
+wrong or missing.
+
+@item -target_color_matrix @var{matrix} (@emph{global})
+@itemx -color_matrix_target @var{matrix}
+@itemx -color_matrix_out @var{matrix}
+@itemx -out_color_matrix @var{matrix}
+Set the target matrix explicitly. @code{auto} is also accepted. With
+@code{auto}, the target is selected in this order:
+@enumerate
+@item the output colorspace metadata, for example set with @code{-colorspace};
+@item the output frame size;
+@item the inferred source matrix.
+@end enumerate
+
+@item -color_matrix_report @var{bool} (@emph{global})
+Enable or disable the conversion table. It is enabled by default when any
+color matrix planning option is used. Enabling reporting or strict validation
+alone does not insert a conversion filter.
+
+@item -color_matrix_strict @var{bool} (@emph{global})
+Reject streams whose matrix metadata is reserved, zero for a YUV frame,
+unsupported, or contradictory with the frame resolution. Missing metadata is
+not an error; it is resolved from the frame resolution.
+
+In auto mode, the source matrix is inferred in this order:
+@enumerate
+@item a supported metadata value from the decoder: BT.601
+(@code{bt470bg} or @code{smpte170m}), BT.709, or BT.2020;
+@item the frame height: up to 576 lines uses BT.601, up to 1080 lines uses
+BT.709, and larger frames use BT.2020.
+@end enumerate
+
+Missing, reserved, unsupported, or zero matrix metadata is inferred from the
+frame height. A matrix of zero is the RGB/GBR identity value and is invalid
+for YUV input. When metadata conflicts with the frame resolution, metadata is
+kept and a warning is emitted; use @code{-color_matrix_in} to override it.
+
+The decision is made from stream metadata and frame dimensions only, before
+the filtergraph is constructed. It is independent of video duration, so the
+one-hour performance requirement is met by design. When the inferred source and
+target matrices differ, an explicit matrix conversion is inserted at the input
+edge of the filterchain. When they are equal, no conversion filter is inserted.
+
+The report has this table structure:
+@example
+Color matrix conversion plan:
+stream              inferred matrix  target matrix  converted
+0:0                 bt601            bt709         yes
+Summary: 1 of 1 video stream converted; decision took 0.013 ms (limit 100 ms for a 1-hour video).
+@end example
+
+Example: normalize an SD source into an HD BT.709 project while keeping the
+source matrix inferred from metadata or resolution:
+@example
+ffmpeg -i sd.mov -color_matrix bt709 -s 1920x1080 -c:v libx264 output.mp4
+@end example
+
+Example: force a mislabeled SD source to BT.601 before converting it:
+@example
+ffmpeg -i sd.mov -color_matrix in=bt601:out=bt709 -c:v libx264 output.mp4
+@end example
+
 @item -target @var{type} (@emph{output})
 Specify target file type (@code{vcd}, @code{svcd}, @code{dvd}, @code{dv},
 @code{dv50}). @var{type} may be prefixed with @code{pal-}, @code{ntsc-} or

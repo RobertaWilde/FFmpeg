@@ -41,6 +41,130 @@
 #include "libavutil/time.h"
 #include "libavutil/timestamp.h"
 
+ColorMatrixConfig color_matrix_config = {
+    .source  = COLOR_MATRIX_AUTO,
+    .target  = COLOR_MATRIX_AUTO,
+    .enabled = 0,
+    .convert = 0,
+    .report  = 1,
+    .strict  = 0,
+};
+
+int ff_color_matrix_from_name(const char *name, enum ColorMatrixMode *mode)
+{
+    if (!name || !mode)
+        return AVERROR(EINVAL);
+
+    if (!av_strcasecmp(name, "auto")) {
+        *mode = COLOR_MATRIX_AUTO;
+    } else if (!av_strcasecmp(name, "off") || !av_strcasecmp(name, "none")) {
+        *mode = COLOR_MATRIX_NONE;
+    } else if (!av_strcasecmp(name, "bt601") ||
+               !av_strcasecmp(name, "bt470") ||
+               !av_strcasecmp(name, "bt470bg") ||
+               !av_strcasecmp(name, "smpte170m")) {
+        *mode = COLOR_MATRIX_BT601;
+    } else if (!av_strcasecmp(name, "bt709")) {
+        *mode = COLOR_MATRIX_BT709;
+    } else if (!av_strcasecmp(name, "bt2020") ||
+               !av_strcasecmp(name, "bt2020nc") ||
+               !av_strcasecmp(name, "bt2020ncl") ||
+               !av_strcasecmp(name, "bt2020c") ||
+               !av_strcasecmp(name, "bt2020cl")) {
+        *mode = COLOR_MATRIX_BT2020;
+    } else if (!av_strcasecmp(name, "rgb") || !av_strcasecmp(name, "gbr")) {
+        *mode = COLOR_MATRIX_RGB;
+    } else {
+        return AVERROR(EINVAL);
+    }
+
+    return 0;
+}
+
+const char *ff_color_matrix_name(enum ColorMatrixMode mode)
+{
+    switch (mode) {
+    case COLOR_MATRIX_AUTO:   return "auto";
+    case COLOR_MATRIX_NONE:   return "off";
+    case COLOR_MATRIX_BT601:  return "bt601";
+    case COLOR_MATRIX_BT709:  return "bt709";
+    case COLOR_MATRIX_BT2020: return "bt2020";
+    case COLOR_MATRIX_RGB:    return "rgb";
+    default:                  return "unknown";
+    }
+}
+
+static const char *color_matrix_scale_name(enum ColorMatrixMode mode)
+{
+    switch (mode) {
+    case COLOR_MATRIX_BT601:  return "bt601";
+    case COLOR_MATRIX_BT709:  return "bt709";
+    case COLOR_MATRIX_BT2020: return "bt2020nc";
+    default:                  return NULL;
+    }
+}
+
+static enum AVColorSpace color_matrix_to_space(enum ColorMatrixMode mode)
+{
+    switch (mode) {
+    case COLOR_MATRIX_BT601:  return AVCOL_SPC_BT470BG;
+    case COLOR_MATRIX_BT709:  return AVCOL_SPC_BT709;
+    case COLOR_MATRIX_BT2020: return AVCOL_SPC_BT2020_NCL;
+    default:                  return AVCOL_SPC_UNSPECIFIED;
+    }
+}
+
+static enum ColorMatrixMode color_matrix_from_space(enum AVColorSpace space)
+{
+    switch (space) {
+    case AVCOL_SPC_BT709:
+        return COLOR_MATRIX_BT709;
+    case AVCOL_SPC_BT470BG:
+    case AVCOL_SPC_SMPTE170M:
+        return COLOR_MATRIX_BT601;
+    case AVCOL_SPC_BT2020_NCL:
+    case AVCOL_SPC_BT2020_CL:
+        return COLOR_MATRIX_BT2020;
+    case AVCOL_SPC_RGB:
+        return COLOR_MATRIX_RGB;
+    default:
+        return COLOR_MATRIX_UNKNOWN;
+    }
+}
+
+static enum ColorMatrixMode color_matrix_from_resolution(int width, int height)
+{
+    if (width <= 0 || height <= 0)
+        return COLOR_MATRIX_UNKNOWN;
+    if (height <= 576)
+        return COLOR_MATRIX_BT601;
+    if (height <= 1080)
+        return COLOR_MATRIX_BT709;
+    return COLOR_MATRIX_BT2020;
+}
+
+enum ColorMatrixPlanFlags {
+    COLOR_MATRIX_PLAN_METADATA_MISSING     = 1 << 0,
+    COLOR_MATRIX_PLAN_METADATA_ZERO        = 1 << 1,
+    COLOR_MATRIX_PLAN_METADATA_RESERVED    = 1 << 2,
+    COLOR_MATRIX_PLAN_RESOLUTION_MISMATCH  = 1 << 3,
+    COLOR_MATRIX_PLAN_UNSUPPORTED_METADATA = 1 << 4,
+    COLOR_MATRIX_PLAN_EXPLICIT_SOURCE      = 1 << 5,
+    COLOR_MATRIX_PLAN_EXPLICIT_TARGET      = 1 << 6,
+    COLOR_MATRIX_PLAN_SKIP_RGB             = 1 << 7,
+    COLOR_MATRIX_PLAN_SKIP_GRAY            = 1 << 8,
+    COLOR_MATRIX_PLAN_SKIP_HW              = 1 << 9,
+    COLOR_MATRIX_PLAN_ALREADY_TARGET       = 1 << 10,
+};
+
+typedef struct ColorMatrixPlan {
+    enum ColorMatrixMode inferred;
+    enum ColorMatrixMode target;
+    unsigned flags;
+    int convert;
+    int planned;
+} ColorMatrixPlan;
+
 typedef struct FilterGraphPriv {
     FilterGraph      fg;
 
@@ -141,6 +265,8 @@ typedef struct InputFilterPriv {
     AVFifo             *frame_queue;
 
     AVBufferRef        *hw_frames_ctx;
+
+    ColorMatrixPlan     color_matrix;
 
     int                 displaymatrix_present;
     int                 displaymatrix_applied;
@@ -2051,6 +2177,30 @@ static int configure_input_video_filter(FilterGraph *fg, AVFilterGraph *graph,
     desc = av_pix_fmt_desc_get(ifp->format);
     av_assert0(desc);
 
+    if (ifp->color_matrix.planned && ifp->color_matrix.convert) {
+        const char *src_matrix = color_matrix_scale_name(ifp->color_matrix.inferred);
+        const char *dst_matrix = color_matrix_scale_name(ifp->color_matrix.target);
+        char matrix_args[128];
+
+        if (!src_matrix || !dst_matrix) {
+            av_log(fg, AV_LOG_ERROR,
+                   "Cannot convert color matrix %s -> %s for stream %s.\n",
+                   ff_color_matrix_name(ifp->color_matrix.inferred),
+                   ff_color_matrix_name(ifp->color_matrix.target),
+                   ifp->opts.name ? (const char *)ifp->opts.name : "unknown");
+            return AVERROR(EINVAL);
+        }
+
+        snprintf(matrix_args, sizeof(matrix_args),
+                 "in_color_matrix=%s:out_color_matrix=%s", src_matrix, dst_matrix);
+        ret = insert_filter(&last_filter, &pad_idx, "scale", matrix_args);
+        if (ret < 0) {
+            av_log(fg, AV_LOG_ERROR, "Failed to insert color matrix conversion for stream %s.\n",
+                   ifp->opts.name ? (const char *)ifp->opts.name : "unknown");
+            return ret;
+        }
+    }
+
     if ((ifp->opts.flags & IFILTER_FLAG_CROP)) {
         char crop_buf[64];
         snprintf(crop_buf, sizeof(crop_buf), "w=iw-%u-%u:h=ih-%u-%u:x=%u:y=%u",
@@ -2210,6 +2360,269 @@ static int graph_is_meta(AVFilterGraph *graph)
     return 1;
 }
 
+static void color_matrix_get_target(const FilterGraph *fg,
+                                    enum AVColorSpace *target_space,
+                                    int *target_width, int *target_height)
+{
+    *target_space  = AVCOL_SPC_UNSPECIFIED;
+    *target_width  = 0;
+    *target_height = 0;
+
+    for (int i = 0; i < fg->nb_outputs; i++) {
+        const OutputFilterPriv *ofp = ofp_from_ofilter(fg->outputs[i]);
+
+        if (ofp->ofilter.type != AVMEDIA_TYPE_VIDEO)
+            continue;
+
+        if (ofp->color_space != AVCOL_SPC_UNSPECIFIED &&
+            *target_space == AVCOL_SPC_UNSPECIFIED)
+            *target_space = ofp->color_space;
+
+        *target_width  = FFMAX(*target_width,  ofp->width);
+        *target_height = FFMAX(*target_height, ofp->height);
+    }
+}
+
+static void color_matrix_apply_output_target(FilterGraph *fg)
+{
+    enum AVColorSpace target = color_matrix_to_space(color_matrix_config.target);
+
+    if (target == AVCOL_SPC_UNSPECIFIED)
+        return;
+
+    for (int i = 0; i < fg->nb_outputs; i++) {
+        OutputFilterPriv *ofp = ofp_from_ofilter(fg->outputs[i]);
+        enum ColorMatrixMode output_matrix;
+
+        if (ofp->ofilter.type != AVMEDIA_TYPE_VIDEO)
+            continue;
+
+        output_matrix = color_matrix_from_space(ofp->color_space);
+        if (ofp->color_space != AVCOL_SPC_UNSPECIFIED &&
+            output_matrix != color_matrix_config.target &&
+            output_matrix != COLOR_MATRIX_UNKNOWN) {
+            av_log(fg, AV_LOG_WARNING,
+                   "Output stream colorspace %s conflicts with target color matrix %s; "
+                   "using the explicit target matrix.\n",
+                   av_color_space_name(ofp->color_space),
+                   ff_color_matrix_name(color_matrix_config.target));
+        }
+
+        ofp->color_space = target;
+    }
+}
+
+static ColorMatrixPlan color_matrix_decide(const InputFilterPriv *ifp,
+                                           enum ColorMatrixMode target_mode,
+                                           enum AVColorSpace target_space,
+                                           int target_width, int target_height)
+{
+    ColorMatrixPlan plan = {
+        .inferred = COLOR_MATRIX_UNKNOWN,
+        .target   = COLOR_MATRIX_UNKNOWN,
+    };
+    const AVPixFmtDescriptor *desc = av_pix_fmt_desc_get(ifp->format);
+    enum ColorMatrixMode resolution_matrix;
+    enum ColorMatrixMode metadata_matrix;
+
+    resolution_matrix = color_matrix_from_resolution(ifp->width, ifp->height);
+
+    if (!desc || desc->nb_components < 1) {
+        return plan;
+    } else if (desc->flags & AV_PIX_FMT_FLAG_HWACCEL) {
+        plan.flags |= COLOR_MATRIX_PLAN_SKIP_HW;
+        return plan;
+    } else if (desc->flags & AV_PIX_FMT_FLAG_RGB) {
+        plan.inferred = plan.target = COLOR_MATRIX_RGB;
+        plan.flags |= COLOR_MATRIX_PLAN_SKIP_RGB;
+        return plan;
+    } else if (desc->nb_components < 3) {
+        plan.flags |= COLOR_MATRIX_PLAN_SKIP_GRAY;
+        return plan;
+    }
+
+    if (color_matrix_config.source != COLOR_MATRIX_AUTO) {
+        plan.inferred = color_matrix_config.source;
+        plan.flags |= COLOR_MATRIX_PLAN_EXPLICIT_SOURCE;
+    } else {
+        metadata_matrix = color_matrix_from_space(ifp->color_space);
+
+        switch (ifp->color_space) {
+        case AVCOL_SPC_UNSPECIFIED:
+            plan.flags |= COLOR_MATRIX_PLAN_METADATA_MISSING;
+            break;
+        case AVCOL_SPC_RESERVED:
+            plan.flags |= COLOR_MATRIX_PLAN_METADATA_RESERVED;
+            break;
+        case AVCOL_SPC_RGB:
+            plan.flags |= COLOR_MATRIX_PLAN_METADATA_ZERO;
+            break;
+        default:
+            if (metadata_matrix == COLOR_MATRIX_UNKNOWN)
+                plan.flags |= COLOR_MATRIX_PLAN_UNSUPPORTED_METADATA;
+            break;
+        }
+
+        if (metadata_matrix == COLOR_MATRIX_BT601 ||
+            metadata_matrix == COLOR_MATRIX_BT709 ||
+            metadata_matrix == COLOR_MATRIX_BT2020) {
+            plan.inferred = metadata_matrix;
+            if (resolution_matrix != COLOR_MATRIX_UNKNOWN &&
+                resolution_matrix != metadata_matrix)
+                plan.flags |= COLOR_MATRIX_PLAN_RESOLUTION_MISMATCH;
+        } else {
+            plan.inferred = resolution_matrix;
+        }
+    }
+
+    if (target_mode != COLOR_MATRIX_AUTO) {
+        plan.target = target_mode;
+        plan.flags |= COLOR_MATRIX_PLAN_EXPLICIT_TARGET;
+    } else {
+        plan.target = color_matrix_from_space(target_space);
+        if (plan.target != COLOR_MATRIX_BT601 &&
+            plan.target != COLOR_MATRIX_BT709 &&
+            plan.target != COLOR_MATRIX_BT2020)
+            plan.target = color_matrix_from_resolution(target_width, target_height);
+        if (plan.target == COLOR_MATRIX_UNKNOWN)
+            plan.target = plan.inferred;
+    }
+
+    if (plan.inferred == COLOR_MATRIX_UNKNOWN || plan.target == COLOR_MATRIX_UNKNOWN)
+        return plan;
+
+    if (plan.inferred == plan.target) {
+        plan.flags |= COLOR_MATRIX_PLAN_ALREADY_TARGET;
+    } else {
+        plan.convert = 1;
+    }
+
+    return plan;
+}
+
+static int color_matrix_plan_filtergraph(FilterGraph *fg)
+{
+    enum AVColorSpace target_space;
+    int target_width, target_height;
+    int64_t start_time;
+    int nb_video = 0, nb_converted = 0;
+    int validation_error = 0;
+    AVBPrint report;
+
+    if (!color_matrix_config.enabled)
+        return 0;
+
+    start_time = av_gettime_relative();
+    color_matrix_apply_output_target(fg);
+    color_matrix_get_target(fg, &target_space, &target_width, &target_height);
+
+    av_bprint_init(&report, 0, AV_BPRINT_SIZE_UNLIMITED);
+    if (color_matrix_config.report)
+        av_bprintf(&report, "Color matrix conversion plan:\n"
+                            "stream              inferred matrix  target matrix  converted\n");
+
+    for (int i = 0; i < fg->nb_inputs; i++) {
+        InputFilterPriv *ifp = ifp_from_ifilter(fg->inputs[i]);
+        const char *stream_name;
+        ColorMatrixPlan plan;
+
+        if (ifp->ifilter.type != AVMEDIA_TYPE_VIDEO)
+            continue;
+
+        plan = color_matrix_decide(ifp, color_matrix_config.target, target_space,
+                                   target_width, target_height);
+        plan.convert &= color_matrix_config.convert;
+        plan.planned = 1;
+        ifp->color_matrix = plan;
+        nb_video++;
+        nb_converted += plan.convert;
+        stream_name = ifp->opts.name ? (const char *)ifp->opts.name : "unknown";
+
+        if (plan.flags & COLOR_MATRIX_PLAN_EXPLICIT_SOURCE) {
+            av_log(fg, AV_LOG_VERBOSE, "Stream %s: using explicit source matrix %s\n",
+                   stream_name, ff_color_matrix_name(plan.inferred));
+        } else if (plan.flags & COLOR_MATRIX_PLAN_RESOLUTION_MISMATCH) {
+            enum ColorMatrixMode resolution_matrix =
+                color_matrix_from_resolution(ifp->width, ifp->height);
+
+            av_log(fg, AV_LOG_WARNING,
+                   "Stream %s: matrix metadata %s conflicts with %dx%d resolution "
+                   "(the resolution implies %s); keeping the metadata. "
+                   "Use -color_matrix_in to override.\n",
+                   stream_name, av_color_space_name(ifp->color_space),
+                   ifp->width, ifp->height, ff_color_matrix_name(resolution_matrix));
+        } else if (plan.flags & COLOR_MATRIX_PLAN_METADATA_ZERO) {
+            av_log(fg, AV_LOG_WARNING,
+                   "Stream %s: matrix value 0 (RGB) is invalid for a YUV frame; "
+                   "inferring %s from %dx%d resolution.\n",
+                   stream_name, ff_color_matrix_name(plan.inferred),
+                   ifp->width, ifp->height);
+        } else if (plan.flags & COLOR_MATRIX_PLAN_METADATA_RESERVED) {
+            av_log(fg, AV_LOG_WARNING,
+                   "Stream %s: reserved matrix metadata; inferring %s from %dx%d resolution.\n",
+                   stream_name, ff_color_matrix_name(plan.inferred),
+                   ifp->width, ifp->height);
+        } else if (plan.flags & COLOR_MATRIX_PLAN_UNSUPPORTED_METADATA) {
+            av_log(fg, AV_LOG_WARNING,
+                   "Stream %s: unsupported matrix metadata %s; inferring %s from %dx%d resolution.\n",
+                   stream_name, av_color_space_name(ifp->color_space),
+                   ff_color_matrix_name(plan.inferred), ifp->width, ifp->height);
+        } else if (plan.flags & COLOR_MATRIX_PLAN_METADATA_MISSING) {
+            av_log(fg, AV_LOG_INFO,
+                   "Stream %s: matrix metadata missing; inferring %s from %dx%d resolution.\n",
+                   stream_name, ff_color_matrix_name(plan.inferred),
+                   ifp->width, ifp->height);
+        }
+
+        if (color_matrix_config.strict &&
+            (plan.flags & (COLOR_MATRIX_PLAN_METADATA_ZERO |
+                           COLOR_MATRIX_PLAN_METADATA_RESERVED |
+                           COLOR_MATRIX_PLAN_RESOLUTION_MISMATCH |
+                           COLOR_MATRIX_PLAN_UNSUPPORTED_METADATA))) {
+            av_log(fg, AV_LOG_ERROR,
+                   "Stream %s: strict color matrix validation failed.\n", stream_name);
+            validation_error = 1;
+        }
+
+        if (color_matrix_config.report) {
+            if (plan.flags & COLOR_MATRIX_PLAN_SKIP_RGB)
+                av_bprintf(&report, "%-19s %-16s %-13s %s\n", stream_name,
+                           "rgb", "rgb", "no");
+            else if (plan.flags & COLOR_MATRIX_PLAN_SKIP_GRAY)
+                av_bprintf(&report, "%-19s %-16s %-13s %s\n", stream_name,
+                           "gray", "gray", "no");
+            else if (plan.flags & COLOR_MATRIX_PLAN_SKIP_HW)
+                av_bprintf(&report, "%-19s %-16s %-13s %s\n", stream_name,
+                           "hardware", "hardware", "no");
+            else
+                av_bprintf(&report, "%-19s %-16s %-13s %s\n", stream_name,
+                           ff_color_matrix_name(plan.inferred),
+                           ff_color_matrix_name(plan.target),
+                           plan.convert ? "yes" : "no");
+        }
+    }
+
+    if (!av_bprint_is_complete(&report)) {
+        av_bprint_finalize(&report, NULL);
+        return AVERROR(ENOMEM);
+    }
+
+    if (color_matrix_config.report) {
+        int64_t elapsed_us = av_gettime_relative() - start_time;
+
+        av_bprintf(&report, "Summary: %d of %d video stream%s converted; "
+                            "decision took %.3f ms (limit %.0f ms for a 1-hour video).\n",
+                   nb_converted, nb_video, nb_video == 1 ? "" : "s",
+                   elapsed_us / 1000.0, 100.0);
+        av_bprintf(&report, "Color matrix performance: %s.\n",
+                   elapsed_us <= 100000 ? "pass" : "fail");
+        av_log(fg, AV_LOG_INFO, "\n%s", report.str);
+    }
+    av_bprint_finalize(&report, NULL);
+
+    return validation_error ? AVERROR(EINVAL) : 0;
+}
+
 static int sub2video_frame(InputFilter *ifilter, AVFrame *frame, int buffer);
 
 static int configure_filtergraph(FilterGraph *fg, FilterGraphThread *fgt)
@@ -2220,6 +2633,10 @@ static int configure_filtergraph(FilterGraph *fg, FilterGraphThread *fgt)
     int ret = AVERROR_BUG, i, simple = filtergraph_is_simple(fg);
     int have_input_eof = 0;
     const char *graph_desc = fg->graph_desc;
+
+    ret = color_matrix_plan_filtergraph(fg);
+    if (ret < 0)
+        return ret;
 
     // Save the cutoff chosen by the previous graph before freeing it.
     for (int i = 0; i < fg->nb_inputs; i++) {
