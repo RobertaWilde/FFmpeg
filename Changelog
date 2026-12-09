@@ -3,6 +3,7 @@ releases are sorted from youngest to oldest.
 
 version <next>:
 - DTS:X height channels in the DCA decoder
+- Add hdr2sdr filter for metadata-aware PQ/HLG to SDR BT.709 conversion
 - LCEVC raw demuxer and muxer
 - AVS+ (AVS1-P16, Broadcasting profile) support in the Chinese AVS decoder
 - No longer disabling GCC autovectorization on PowerPC, RISC-V, MIPS and LoongArch

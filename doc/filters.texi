@@ -15939,6 +15939,74 @@ Then, the effect of this Hald CLUT can be visualized with:
 ffplay input.mkv -vf "movie=clut.png, [in] haldclut"
 @end example
 
+@section hdr2sdr
+
+Convert HDR video tagged as SMPTE ST 2084 (PQ) or ITU-R BT.2100 HLG into
+normal SDR BT.709 limited-range YUV 4:2:0 video for ordinary displays.
+
+The filter linearizes the input transfer, converts BT.2020 colors to BT.709,
+applies a smooth highlight rolloff instead of hard clipping, and encodes the
+result with the BT.709 transfer and matrix. Static mastering display and
+content light metadata, as well as HDR10+ dynamic metadata, is used for peak
+resolution and validated before use. Missing, reserved, zero, or out-of-range
+luminance metadata falls back to conservative defaults instead of failing the
+transcode. HDR and stale ICC side data is removed from the SDR output so
+players do not interpret the result as HDR.
+
+Planar 8/10/12-bit YUV 4:2:0, 4:2:2 and 4:4:4 input is accepted, together with
+semi-planar NV12 and P010 input. The output is limited-range 8-bit YUV 4:2:0
+with BT.709 primaries, transfer, matrix and chroma location.
+
+The conversion uses lookup tables and slice threading; it does not require
+libzimg, OpenCL, Vulkan, or hardware acceleration.
+
+This filter accepts the following options:
+@table @option
+@item transfer
+Select the input transfer. The default is @code{auto}, which uses the frame
+color tags and HDR side data. Possible values are @code{auto}, @code{pq},
+@code{hlg}, and @code{bt709}. Use an explicit value when source metadata is
+wrong or missing.
+
+@item peak
+Override the HDR peak luminance in cd/m² used for HLG OOTF processing and
+reporting. The default @code{0} uses valid content-light or mastering metadata,
+then falls back to 1000 nits for HLG and 10000 nits for PQ.
+
+@item exposure
+Linear exposure multiplier applied before highlight compression. The default
+is @code{1.0}. Values above 1 brighten the image and compress highlights more
+strongly; values below 1 preserve a darker, more contrasty look.
+
+@item knee
+Linear level, relative to a 100 nits SDR white, at which the highlight rolloff
+begins. Values at or below the knee are mapped linearly. The default is
+@code{0.75}; lower values start compression earlier and reserve more code
+levels for bright details.
+
+@item report
+Log the resolved transfer, primaries, matrix, range, bit depth, peak, and
+average processing time. The default is disabled.
+@end table
+
+@subsection Examples
+
+Convert an HDR10/PQ file to a broadly compatible SDR H.264 file:
+@example
+ffmpeg -i hdr10.mkv -vf hdr2sdr -c:v libx264 -preset medium -crf 18 \
+       -pix_fmt yuv420p -c:a copy sdr.mp4
+@end example
+
+Convert HLG material whose metadata is missing or unreliable, and print the
+resolved conversion plan:
+@example
+ffmpeg -i hlg.ts -vf "hdr2sdr=transfer=hlg:peak=1000:report=1" \
+       -c:v libx264 -pix_fmt yuv420p sdr.mp4
+@end example
+
+For a source that already has acceptable SDR color tags, the same filter can
+normalize it to BT.709 YUV 4:2:0 without applying HDR highlight compression.
+
 @section hflip
 
 Flip the input video horizontally.

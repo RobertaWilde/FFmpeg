@@ -92,6 +92,12 @@ endif
 
 FATE_API-$(CONFIG_AVCODEC) += $(FATE_API_LIBAVCODEC-yes)
 FATE_API-$(CONFIG_AVFORMAT) += $(FATE_API_LIBAVFORMAT-yes)
+FATE_API-$(CONFIG_HDR2SDR_FILTER) += fate-api-hdr2sdr
+
+fate-api-hdr2sdr: $(APITESTSDIR)/api-hdr2sdr-test$(EXESUF)
+fate-api-hdr2sdr: CMD = run $(APITESTSDIR)/api-hdr2sdr-test$(EXESUF)
+fate-api-hdr2sdr: CMP = null
+
 FATE_API = $(FATE_API-yes)
 
 FATE-yes += $(FATE_API) $(FATE_API_SAMPLES)

@@ -1,0 +1,18 @@
+{
+  "uid": "74566",
+  "harness": "Codex CLI",
+  "snapshotUrl": "https://github.com/RobertaWilde/FFmpeg/commit/4b9837ae77ea812e9c2ee9900b8d68b5b11ab464",
+  "harnessVersion": "codex-cli 0.167.2",
+  "operatingSystem": "Ubuntu 26.04.1 LTS",
+  "operatingSystemCell": [
+    "MacOS/Linux"
+  ],
+  "outputDirectory": "/home/dev/feedback/uid74566",
+  "wslDistro": "Ubuntu-26.04",
+  "B": {
+    "success": false,
+    "side": "B",
+    "error": "推送 74566-B 连续 2 次失败：remote: error: GH013: Repository rule violations found for refs/heads/74566-B. · remote:",
+    "attempts": 6
+  }
+}
