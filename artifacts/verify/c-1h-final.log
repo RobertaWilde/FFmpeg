@@ -1,0 +1,21 @@
+api-audio-speed-rearrange-test starting (default seconds=3600)
+  [case] configuration rejection
+  [case] corrupt frame sequences
+  [case] hard buffer cap
+    max-config buffers=3682304 bytes cap=3682304 hard=8388608 window=2048 hop=1024
+    3600 s mono @0.5 -> 345600000 output samples in 3.587 s (1003.7 x realtime), buffer=114432 bytes
+  [case] one-hour continuous material at all delivery speeds
+  [case] speed=0.25 seconds=3600
+    markers=3599/3599 max_err=1853.6 samples (38.62 ms) slope=4.0000000 (expected 4.0000000)
+    blocks=1199996 dropout=0 mean_rms=0.0851
+  [case] speed=0.5 seconds=3600
+    markers=3599/3599 max_err=687.8 samples (14.33 ms) slope=2.0000000 (expected 2.0000000)
+    blocks=599996 dropout=0 mean_rms=0.0694
+  [case] speed=0.75 seconds=3600
+    markers=3599/3599 max_err=288.2 samples (6.00 ms) slope=1.3333333 (expected 1.3333333)
+    blocks=399996 dropout=0 mean_rms=0.0671
+  [case] multi-threaded frame feeding (TSan-clean)
+    fed=3999744 consumed=7999488 expected=7999488
+api-audio-speed-rearrange-test: 10886 checks, 0 failures
+API-AUDIO-SPEED-REARRANGE: PASS
+C1H_FINAL_DONE rc=0

@@ -1,0 +1,234 @@
+{
+  "tool": "tests/audio_speed_rearrange_check.py",
+  "ffmpeg": "/home/dev/build-74606/ffmpeg",
+  "duration_seconds": 60,
+  "rates": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "generated_at": "2026-12-10T01:33:43+0800",
+  "speed_checks": {
+    "0.25": {
+      "speed": 0.25,
+      "cli_elapsed_s": 0.1393,
+      "exit_code": 0,
+      "stderr_tail": "",
+      "passed": true,
+      "output_frames": 11520000,
+      "expected_frames": 11520000,
+      "duration_error_samples": 0,
+      "analysis": {
+        "markers_found": 59,
+        "markers_expected": 59,
+        "max_local_error_samples": 1853.6,
+        "max_local_error_ms": 38.62,
+        "timeline_slope": 4.0000035,
+        "expected_slope": 4.0,
+        "rms": 0.08514,
+        "longest_quiet_run_interior_samples": 2,
+        "longest_quiet_run_all_samples": 438,
+        "output_samples": 11520000
+      },
+      "gates": {
+        "exact_duration": true,
+        "all_markers": true,
+        "local_marker_tolerance": true,
+        "no_slope_drift": true,
+        "continuous_energy": true,
+        "no_internal_quiet_gap": true
+      }
+    },
+    "0.5": {
+      "speed": 0.5,
+      "cli_elapsed_s": 0.0652,
+      "exit_code": 0,
+      "stderr_tail": "",
+      "passed": true,
+      "output_frames": 5760000,
+      "expected_frames": 5760000,
+      "duration_error_samples": 0,
+      "analysis": {
+        "markers_found": 59,
+        "markers_expected": 59,
+        "max_local_error_samples": 687.8,
+        "max_local_error_ms": 14.33,
+        "timeline_slope": 1.9999976,
+        "expected_slope": 2.0,
+        "rms": 0.07005,
+        "longest_quiet_run_interior_samples": 44,
+        "longest_quiet_run_all_samples": 289,
+        "output_samples": 5760000
+      },
+      "gates": {
+        "exact_duration": true,
+        "all_markers": true,
+        "local_marker_tolerance": true,
+        "no_slope_drift": true,
+        "continuous_energy": true,
+        "no_internal_quiet_gap": true
+      }
+    },
+    "0.75": {
+      "speed": 0.75,
+      "cli_elapsed_s": 0.0551,
+      "exit_code": 0,
+      "stderr_tail": "",
+      "passed": true,
+      "output_frames": 3840000,
+      "expected_frames": 3840000,
+      "duration_error_samples": 0,
+      "analysis": {
+        "markers_found": 59,
+        "markers_expected": 59,
+        "max_local_error_samples": 288.2,
+        "max_local_error_ms": 6.0,
+        "timeline_slope": 1.3333335,
+        "expected_slope": 1.3333333,
+        "rms": 0.06721,
+        "longest_quiet_run_interior_samples": 7,
+        "longest_quiet_run_all_samples": 97,
+        "output_samples": 3840000
+      },
+      "gates": {
+        "exact_duration": true,
+        "all_markers": true,
+        "local_marker_tolerance": true,
+        "no_slope_drift": true,
+        "continuous_energy": true,
+        "no_internal_quiet_gap": true
+      }
+    }
+  },
+  "rejection": {
+    "zero": {
+      "exit_code": 234,
+      "rejected_observably": true,
+      "message_contains": "finite positive",
+      "message_ok": true,
+      "stderr_tail": " finished with error: Invalid argument\n[af#0:0 @ 0x63dd094ae380] Terminating thread with error: Invalid argument\n[aost#0:0/pcm_s16le @ 0x63dd094adb80] [enc:pcm_s16le @ 0x63dd094ae180] Could not open encoder before EOF\n[aost#0:0/pcm_s16le @ 0x63dd094adb80] Task finished with error: Invalid argument\n[aost#0:0/pcm_s16le @ 0x63dd094adb80] Terminating thread with error: Invalid argument\n[out#0/null @ 0x63dd094c1280] Nothing was written into output file, because at least one of its streams received no packets.\nsize=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.00    \nConversion failed!\n",
+      "passed": true
+    },
+    "negative": {
+      "exit_code": 234,
+      "rejected_observably": true,
+      "message_contains": "finite positive",
+      "message_ok": true,
+      "stderr_tail": " finished with error: Invalid argument\n[aost#0:0/pcm_s16le @ 0x560be9badb80] [enc:pcm_s16le @ 0x560be9bae180] Could not open encoder before EOF\n[aost#0:0/pcm_s16le @ 0x560be9badb80] Task finished with error: Invalid argument\n[af#0:0 @ 0x560be9bae380] Terminating thread with error: Invalid argument\n[aost#0:0/pcm_s16le @ 0x560be9badb80] Terminating thread with error: Invalid argument\n[out#0/null @ 0x560be9bc1280] Nothing was written into output file, because at least one of its streams received no packets.\nsize=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.00    \nConversion failed!\n",
+      "passed": true
+    },
+    "nan": {
+      "exit_code": 234,
+      "rejected_observably": true,
+      "message_contains": null,
+      "message_ok": true,
+      "stderr_tail": "[aist#0:0/pcm_s16le @ 0x62f63f3ef540] Guessed Channel Layout: mono\nInput #0, wav, from '/tmp/asr-e2e-4ajw5r1g/markers-60s.wav':\n  Duration: 00:01:00.00, bitrate: 768 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n[Parsed_speedrearrange_0 @ 0x62f63f3dda40] Unable to parse \"speed\" option value \"nan\"\n[fc#-1 @ 0x62f63f3dd380] Error applying option 'speed' to filter 'speedrearrange': Invalid argument\nError opening output file -.\nError opening output files: Invalid argument\n",
+      "passed": true
+    },
+    "passed": true
+  },
+  "performance": {
+    "0.25": {
+      "baseline_filter": "atempo=0.5,atempo=0.5",
+      "baseline": {
+        "ok": true,
+        "timings": [
+          0.9750293289980618,
+          0.9743686959991464,
+          0.9740963959993678,
+          0.9715258119977079,
+          0.9763712659987505
+        ],
+        "median_s": 0.9744
+      },
+      "ours": {
+        "ok": true,
+        "timings": [
+          0.6611424770017038,
+          0.6616676330013433,
+          0.6593261920061195,
+          0.6787853019995964,
+          0.663728170999093
+        ],
+        "median_s": 0.6617
+      },
+      "ratio_ours_over_existing": 0.6791,
+      "within_1_2x": true
+    },
+    "0.5": {
+      "baseline_filter": "atempo=0.5",
+      "baseline": {
+        "ok": true,
+        "timings": [
+          0.42504765799822053,
+          0.4297054519993253,
+          0.43258203499863157,
+          0.4293091409999761,
+          0.42900123400613666
+        ],
+        "median_s": 0.4293
+      },
+      "ours": {
+        "ok": true,
+        "timings": [
+          0.3234834809991298,
+          0.33086359599838033,
+          0.33130854000046384,
+          0.32164294800168136,
+          0.3270065279939445
+        ],
+        "median_s": 0.327
+      },
+      "ratio_ours_over_existing": 0.7617,
+      "within_1_2x": true
+    },
+    "0.75": {
+      "baseline_filter": "atempo=0.75",
+      "baseline": {
+        "ok": true,
+        "timings": [
+          0.3307802619965514,
+          0.3290300680018845,
+          0.3310471980003058,
+          0.3292223130047205,
+          0.33244779399683466
+        ],
+        "median_s": 0.3308
+      },
+      "ours": {
+        "ok": true,
+        "timings": [
+          0.29968567499599885,
+          0.30549246599548496,
+          0.30718637999962084,
+          0.3082242189993849,
+          0.30200750999938464
+        ],
+        "median_s": 0.3055
+      },
+      "ratio_ours_over_existing": 0.9235,
+      "within_1_2x": true
+    },
+    "passed": true,
+    "limit": 1.2
+  },
+  "api_test": {
+    "binary": "/home/dev/build-74606/tests/api/api-audio-speed-rearrange-test",
+    "exit_code": 0,
+    "elapsed_s": 0.11,
+    "passed": true,
+    "summary": "api-audio-speed-rearrange-test: 98 checks, 0 failures",
+    "tail": "api-audio-speed-rearrange-test starting (default seconds=4)\n  [case] configuration rejection\n  [case] corrupt frame sequences\n  [case] hard buffer cap\n    max-config buffers=3682304 bytes cap=3682304 hard=8388608 window=2048 hop=1024\n    4 s mono @0.5 -> 384000 output samples in 0.003 s (1361.0 x realtime), buffer=114432 bytes\n  [case] speed=0.25 seconds=4\n    markers=3/3 max_err=1853.6 samples (38.62 ms) slope=4.0015010 (expected 4.0000000)\n    blocks=1329 dropout=0 mean_rms=0.0849\n  [case] speed=0.5 seconds=4\n    markers=3/3 max_err=687.8 samples (14.33 ms) slope=1.9989662 (expected 2.0000000)\n    blocks=662 dropout=0 mean_rms=0.0693\n  [case] speed=0.75 seconds=4\n    markers=3/3 max_err=189.3 samples (3.94 ms) slope=1.3330523 (expected 1.3333333)\n    blocks=440 dropout=0 mean_rms=0.0670\n  [case] multi-threaded frame feeding (TSan-clean)\n    fed=3999744 consumed=7999488 expected=7999488\napi-audio-speed-rearrange-test: 98 checks, 0 failures\nAPI-AUDIO-SPEED-REARRANGE: PASS\n"
+  },
+  "long_pipeline": {
+    "hours": 1.0,
+    "speed": 0.5,
+    "exit_code": 0,
+    "elapsed_s": 4.98,
+    "realtime_factor_input": 723.4,
+    "stderr_tail": "",
+    "passed": true
+  },
+  "passed": true,
+  "failures": []
+}

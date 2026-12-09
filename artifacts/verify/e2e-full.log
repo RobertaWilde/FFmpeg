@@ -1,0 +1,21 @@
+[1/5] generating 60s marker source: /tmp/asr-e2e-4ajw5r1g/markers-60s.wav
+[2/5] end-to-end speed checks
+  - speed=0.25
+    OK frames=11520000 markers=59/59 max_err=38.62ms slope=4.0000035 interior_quiet=2
+  - speed=0.5
+    OK frames=5760000 markers=59/59 max_err=14.33ms slope=1.9999976 interior_quiet=44
+  - speed=0.75
+    OK frames=3840000 markers=59/59 max_err=6.0ms slope=1.3333335 interior_quiet=7
+[3/5] observable rejection of invalid speeds
+  rejection passed=True
+[4/5] performance vs existing atempo (median of 5)
+  speed=0.25: ours=0.6617s existing=0.9744s ratio=0.6791 limit=1.2 ok=True
+  speed=0.5: ours=0.327s existing=0.4293s ratio=0.7617 limit=1.2 ok=True
+  speed=0.75: ours=0.3055s existing=0.3308s ratio=0.9235 limit=1.2 ok=True
+[5/5] native API test
+  exit=0 api-audio-speed-rearrange-test: 98 checks, 0 failures passed=True
+[extra] 1.0h pipeline run at speed=0.5
+  exit=0 elapsed=4.98s realtime_factor=723.4
+
+report written to artifacts/verify/audio-speed-rearrange-report.json
+RESULT: PASS

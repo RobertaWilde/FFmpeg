@@ -3778,6 +3778,79 @@ Change filter tempo scale factor.
 Syntax for the command is : "@var{tempo}"
 @end table
 
+@section speedrearrange
+
+Rearrange audio samples for continuous variable-speed playback with
+pitch-preserving waveform-similarity overlap-add (WSOLA-like) grain
+scheduling.  Unlike naive frame repetition or dropping, the scheduler keeps a
+fixed-size sliding window and aligns consecutive grains by waveform
+similarity, so slowing a programme to @code{0.25}, @code{0.5} or @code{0.75}
+does not produce the stuttering "frame-skip" artefacts of chunk-wise
+rearrangement.
+
+The @var{speed} option is the output/input playback-rate ratio: a value of
+@code{0.5} turns an input of duration @var{T} into an output of duration
+@var{T}/@code{0.5} = 2@var{T}, with the same sample rate.  Analysis positions
+are derived from the grain index as rounded absolute positions, so the
+input/output timeline ratio is exact and no offset accumulates over long
+material.  All internal buffers are fixed-size and allocated once; memory use
+is independent of material length, and the engine is guarded by a mutex so
+frames may be pushed and output pulled from multiple threads.
+
+The filter accepts all common packed and planar PCM sample formats
+(@code{u8}, @code{s16}, @code{s32}, @code{flt}, @code{dbl} and their planar
+variants) and up to 32 channels.  Invalid speeds (zero, negative, NaN or
+infinite values, or values outside @code{[0.0625, 16]}) are rejected at
+configuration time with an error message; a mid-stream sample-rate or channel
+count change and malformed frames are rejected with @code{AVERROR_INVALIDDATA}
+without corrupting the stream state.
+
+The filter accepts the following options:
+
+@table @option
+@item speed
+Playback speed factor.  Default is @code{1.0} (unchanged).  The programme
+delivery speeds @code{0.25}, @code{0.5} and @code{0.75} are exact binary
+fractions and are supported directly by a single filter instance (the
+existing @code{atempo} filter only accepts @code{[0.5, 100]} per instance
+and needs two chained instances for quarter speed).
+@item window
+Analysis window length in samples.  @code{0} (default) selects an automatic
+value of about 24 ms at the input sample rate, rounded to a multiple of eight
+samples.  Valid range is 256 to 4096.
+@item search
+WSOLA alignment radius in samples.  @code{0} (default) selects an automatic
+value bounded by 128 samples.  Set to @code{0} together with @code{align=0} to
+disable similarity alignment.
+@item align
+Enable waveform-similarity grain alignment (default @code{1}).
+@end table
+
+@subsection Examples
+
+@itemize
+@item
+Slow a programme to half speed while keeping the audio continuous and aligned
+with the slowed video:
+@example
+ffmpeg -i programme.mkv -vf setpts=2.0*PTS -af speedrearrange=speed=0.5 \
+       -c:v mpeg4 -q:v 5 -c:a pcm_s16le slow-half.mkv
+@end example
+
+@item
+Quarter-speed and three-quarter-speed delivery:
+@example
+ffmpeg -i programme.wav -af speedrearrange=speed=0.25 programme-025.wav
+ffmpeg -i programme.wav -af speedrearrange=speed=0.75 programme-075.wav
+@end example
+
+@item
+Disable alignment for a minimal-overhead fixed overlap-add path:
+@example
+ffmpeg -i programme.wav -af speedrearrange=speed=0.5:align=0 -f null -
+@end example
+@end itemize
+
 @section atilt
 Apply spectral tilt filter to audio stream.
 

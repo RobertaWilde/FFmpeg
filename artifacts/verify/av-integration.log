@@ -1,0 +1,5 @@
+source: 12s video (25fps testsrc2) + 12s marker audio (48k mono)
+speed=0.25: video=48.000s audio=48.000s expected=48.000s v-a_delta=+0.000s
+speed= 0.5: video=24.000s audio=24.000s expected=24.000s v-a_delta=+0.000s
+speed=0.75: video=16.000s audio=16.000s expected=16.000s v-a_delta=+0.000s
+AV_INTEGRATION_OK

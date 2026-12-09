@@ -92,6 +92,12 @@ endif
 
 FATE_API-$(CONFIG_AVCODEC) += $(FATE_API_LIBAVCODEC-yes)
 FATE_API-$(CONFIG_AVFORMAT) += $(FATE_API_LIBAVFORMAT-yes)
+FATE_API-$(CONFIG_SPEEDREARRANGE_FILTER) += fate-api-audio-speed-rearrange
+
+fate-api-audio-speed-rearrange: $(APITESTSDIR)/api-audio-speed-rearrange-test$(EXESUF)
+fate-api-audio-speed-rearrange: CMD = run $(APITESTSDIR)/api-audio-speed-rearrange-test$(EXESUF)
+fate-api-audio-speed-rearrange: CMP = null
+
 FATE_API = $(FATE_API-yes)
 
 FATE-yes += $(FATE_API) $(FATE_API_SAMPLES)

@@ -151,6 +151,7 @@ extern const FFFilter ff_af_silencedetect;
 extern const FFFilter ff_af_silenceremove;
 extern const FFFilter ff_af_sofalizer;
 extern const FFFilter ff_af_speechnorm;
+extern const FFFilter ff_af_speedrearrange;
 extern const FFFilter ff_af_stereotools;
 extern const FFFilter ff_af_stereowiden;
 extern const FFFilter ff_af_superequalizer;

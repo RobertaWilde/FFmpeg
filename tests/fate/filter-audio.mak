@@ -448,6 +448,18 @@ fate-filter-atempo: CMD = pcm -i $(TARGET_PATH)/tests/data/asynth-44100-1.wav -a
 fate-filter-atempo: CMP = oneoff
 fate-filter-atempo: REF = $(SAMPLES)/filter-reference/atempo.pcm
 
+FATE_AFILTER-$(call ALLYES, LAVFI_INDEV SINE_FILTER SPEEDREARRANGE_FILTER PCM_S16LE_ENCODER NULL_MUXER) += fate-filter-speedrearrange-025
+fate-filter-speedrearrange-025: CMD = run $(FFMPEG) -nostdin -hide_banner -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=2" -af "speedrearrange=speed=0.25" -c:a pcm_s16le -f null -
+fate-filter-speedrearrange-025: CMP = null
+
+FATE_AFILTER-$(call ALLYES, LAVFI_INDEV SINE_FILTER SPEEDREARRANGE_FILTER PCM_S16LE_ENCODER NULL_MUXER) += fate-filter-speedrearrange-050
+fate-filter-speedrearrange-050: CMD = run $(FFMPEG) -nostdin -hide_banner -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=2" -af "speedrearrange=speed=0.5" -c:a pcm_s16le -f null -
+fate-filter-speedrearrange-050: CMP = null
+
+FATE_AFILTER-$(call ALLYES, LAVFI_INDEV SINE_FILTER SPEEDREARRANGE_FILTER PCM_S16LE_ENCODER NULL_MUXER) += fate-filter-speedrearrange-075
+fate-filter-speedrearrange-075: CMD = run $(FFMPEG) -nostdin -hide_banner -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=2" -af "speedrearrange=speed=0.75" -c:a pcm_s16le -f null -
+fate-filter-speedrearrange-075: CMP = null
+
 fate-filter-aloop: CMD = framecrc -filter_complex "sine=r=48000:f=480:d=4,aloop=loop=4:start=48000:size=48000,asetnsamples=9600"
 FATE_AFILTER-$(call ALLYES, SINE_FILTER ALOOP_FILTER ASETNSAMPLES_FILTER PCM_S16LE_ENCODER FRAMECRC_MUXER PIPE_PROTOCOL) += fate-filter-aloop
 

@@ -12,6 +12,7 @@ version <next>:
 - Added the ability to derive an AMF hwdevice from a Vulkan hwdevice
 - MIGraphX execution provider support for the ONNX Runtime DNN backend
 - VVC decoder supports 14- and 16-bit bitstreams
+- speedrearrange audio filter: bounded, thread-safe WSOLA-style sample rearrangement for 0.25x, 0.5x and 0.75x speed delivery with exact duration mapping and strict validation
 
 version 9.1:
 - ASTC image encoding and decoding via libastcenc, with .astc and KTX 1.0 muxers and demuxers
