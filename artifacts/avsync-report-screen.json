@@ -1,0 +1,92 @@
+{
+  "uid": "74571",
+  "requirements": {
+    "max_abs_deviation_frames": 1.0,
+    "runtime_ratio_limit": 1.1,
+    "one_hour_cumulative_drift_frames": 0.0
+  },
+  "case": {
+    "duration_s": 60,
+    "fps": 30,
+    "width": 128,
+    "height": 96,
+    "drift": "30 fps-generated frames tagged as 30000/1001",
+    "workdir": "/tmp/avsync-check-1f4r_qvz"
+  },
+  "baseline": {
+    "video_events": 60,
+    "audio_events": 60,
+    "matched": 60,
+    "first_offset_s": 0.0,
+    "last_offset_s": 0.0589999999999975,
+    "max_abs_offset_s": 0.0589999999999975,
+    "max_abs_frames": 1.769999999999925,
+    "linear_slope_s_per_event": 0.0009999999999999575
+  },
+  "aligned": {
+    "video_events": 60,
+    "audio_events": 60,
+    "matched": 60,
+    "first_offset_s": 0.0,
+    "last_offset_s": 0.0,
+    "max_abs_offset_s": 0.0,
+    "max_abs_frames": 0.0,
+    "linear_slope_s_per_event": 0.0
+  },
+  "alignment": {
+    "scale": "1000/1001",
+    "scale_float": 0.999000999000999,
+    "offset_s": "0",
+    "offset_seconds": 0.0,
+    "target_start_s": "0",
+    "target_end_s": "3003/50",
+    "reference_start_s": "0",
+    "reference_end_s": "60"
+  },
+  "tool_timing": {
+    "planning_elapsed_s": 0.039543841001432156,
+    "copy_merge_elapsed_s": 0.09121852600219427
+  },
+  "selftest": {
+    "status": "ok",
+    "one_hour_linear_residual_frames_at_30fps": 0.0,
+    "offset_case_residual_frames": 0.0,
+    "one_hour_packet_rounding_max_s": 0.0003333333333333333,
+    "one_hour_decimal_scale_error_s": 1.0440359640359641e-13,
+    "frame_duration_s": 0.03333333333333333
+  },
+  "benchmark": {
+    "baseline_copy": {
+      "runs": 7,
+      "median_s": 0.09903303000101005,
+      "min_s": 0.09205573299914249,
+      "max_s": 0.10598072700304328,
+      "times_s": [
+        0.10598072700304328,
+        0.09916476800208329,
+        0.09749437899881741,
+        0.0957023869996192,
+        0.09903303000101005,
+        0.10047532200042042,
+        0.09205573299914249
+      ]
+    },
+    "aligned_copy_with_itsscale": {
+      "runs": 7,
+      "median_s": 0.10059108899804414,
+      "min_s": 0.09492058199975872,
+      "max_s": 0.11129351599811343,
+      "times_s": [
+        0.10988171899953159,
+        0.09492058199975872,
+        0.10330314800012275,
+        0.09527584699753788,
+        0.11129351599811343,
+        0.09717577699848334,
+        0.10059108899804414
+      ]
+    },
+    "median_runtime_ratio": 1.0157327206591398
+  },
+  "passed": true
+}

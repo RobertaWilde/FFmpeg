@@ -64,6 +64,7 @@ typedef struct DemuxStream {
     int                      sch_idx_dec;
 
     double                   ts_scale;
+    AVRational               ts_scale_q;
 
     /* non zero if the packets must be decoded in 'raw_fifo', see DECODING_FOR_* */
     int                      decoding_needed;
@@ -435,9 +436,13 @@ static int ts_fixup(Demuxer *d, AVPacket *pkt, FrameData *fd)
         pkt->pts += av_rescale_q(ifile->ts_offset, AV_TIME_BASE_Q, pkt->time_base);
 
     if (pkt->pts != AV_NOPTS_VALUE)
-        pkt->pts *= ds->ts_scale;
+        pkt->pts = av_rescale_q_rnd(pkt->pts, ds->ts_scale_q,
+                                     (AVRational){ 1, 1 },
+                                     AV_ROUND_NEAR_INF | AV_ROUND_PASS_MINMAX);
     if (pkt->dts != AV_NOPTS_VALUE)
-        pkt->dts *= ds->ts_scale;
+        pkt->dts = av_rescale_q_rnd(pkt->dts, ds->ts_scale_q,
+                                     (AVRational){ 1, 1 },
+                                     AV_ROUND_NEAR_INF | AV_ROUND_PASS_MINMAX);
 
     duration = av_rescale_q(d->duration.ts, d->duration.tb, pkt->time_base);
     if (pkt->pts != AV_NOPTS_VALUE) {
@@ -1608,6 +1613,7 @@ static int ist_add(const OptionsContext *o, Demuxer *d, AVStream *st, AVDictiona
 
     ds->ts_scale = 1.0;
     opt_match_per_stream_dbl(ist, &o->ts_scale, ic, st, &ds->ts_scale);
+    ds->ts_scale_q = av_d2q(ds->ts_scale, 1 << 30);
 
     ds->autorotate = 1;
     opt_match_per_stream_int(ist, &o->autorotate, ic, st, &ds->autorotate);

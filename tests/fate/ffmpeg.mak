@@ -599,3 +599,21 @@ fate-ffmpeg-input-t-reinit-aresample: CMD = framecrc -auto_conversion_filters -c
 
 FATE_FFMPEG-$(call TRANSCODE, MPEG2VIDEO, MPEG1SYSTEM MPEGPS, LAVFI_INDEV TESTSRC2_FILTER) += fate-ffmpeg-reinit-opts
 fate-ffmpeg-reinit-opts: CMD = transcode lavfi "testsrc2=s=128x128:r=25:d=2,format=yuv420p" mpeg "-c:v mpeg2video -g 50 -b:v 200k -reinit_opts:v pts=960000|b=400k" "-c:v copy"
+
+# A global -itsscale correction must round each packet timestamp on the
+# rational clock instead of truncating the floating-point product.  The 16th
+# source packet has PTS 500 ms; scaling by 1000/1001 gives 499.5005 ms, so
+# nearest rounding keeps 500 while truncation would produce 499.
+FATE_FFMPEG_FFPROBE-$(call ALLYES, LAVFI_INDEV COLOR_FILTER FFV1_ENCODER MATROSKA_MUXER FILE_PROTOCOL) += fate-ffmpeg-itsscale-round
+fate-ffmpeg-itsscale-round: CMP = null
+fate-ffmpeg-itsscale-round: CMD = \
+  src=$$outdir/itsscale-src.mkv; \
+  scaled=$$outdir/itsscale-scaled.mkv; \
+  pts=$$outfile.pts; \
+  cleanfiles="$$cleanfiles $$src $$scaled $$pts"; \
+  run ffmpeg$(PROGSSUF)$(EXESUF) -nostdin -hide_banner -loglevel error -fflags +bitexact -flags +bitexact -f lavfi -i "color=s=16x16:r=30:d=1" -c:v ffv1 -y $$(target_path $$src) || exit 1; \
+  run ffmpeg$(PROGSSUF)$(EXESUF) -nostdin -hide_banner -loglevel error -fflags +bitexact -flags +bitexact -itsscale 0.999000999000999 -i $$(target_path $$src) -c copy -y $$(target_path $$scaled) || exit 1; \
+  run ffprobe$(PROGSSUF)$(EXESUF) -v error -select_streams v:0 -show_entries packet=pts -of csv=p=0 $$(target_path $$scaled) > $$pts || exit 1; \
+  count=$$(wc -l < $$pts); sixteenth=$$(sed -n "16p" $$pts); last=$$(tail -n 1 $$pts); \
+  test $$count -eq 30; test "$$sixteenth" = "500"; test "$$last" = "966"; \
+  printf "itsscale rational rounding ok: packets=%s sixteenth=%s last=%s\n" "$$count" "$$sixteenth" "$$last"

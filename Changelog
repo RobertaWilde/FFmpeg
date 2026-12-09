@@ -2,6 +2,8 @@ Entries are sorted chronologically from oldest to youngest within each release,
 releases are sorted from youngest to oldest.
 
 version <next>:
+- Add tools/avsync_align.py for deterministic rate and offset alignment of separately processed audio and video timelines
+- Round -itsscale packet timestamps with rational nearest-integer rescaling
 - DTS:X height channels in the DCA decoder
 - LCEVC raw demuxer and muxer
 - AVS+ (AVS1-P16, Broadcasting profile) support in the Chinese AVS decoder

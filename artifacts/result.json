@@ -1,0 +1,24 @@
+{
+  "uid": "74571",
+  "harness": "Codex CLI",
+  "snapshotUrl": "https://github.com/RobertaWilde/FFmpeg/commit/a960b270b8cc86744618d65aa79997cdc7bf3e78",
+  "harnessVersion": "codex-cli 0.167.2",
+  "operatingSystem": "Ubuntu 26.04.1 LTS",
+  "operatingSystemCell": [
+    "MacOS/Linux"
+  ],
+  "outputDirectory": "/home/dev/feedback/uid74571",
+  "wslDistro": "Ubuntu-26.04",
+  "B": {
+    "success": true,
+    "side": "B",
+    "distro": "Ubuntu-26.04",
+    "sessionId": "01a25886-a890-7d93-bcae-df57ba0520fd",
+    "turnId": "01a25886-a8a2-7260-ab28-ff0be4480409",
+    "commitSha": "8e0eaf96a16d7e86bc52b83e4f0c6fa45563024f",
+    "commitUrl": "https://github.com/RobertaWilde/FFmpeg/commit/8e0eaf96a16d7e86bc52b83e4f0c6fa45563024f",
+    "remoteBranch": "74571-B",
+    "tracePath": "/home/dev/feedback/uid74571/artifacts/trace.jsonl",
+    "attempts": 1
+  }
+}
