@@ -1,0 +1,26 @@
+{
+  "report": "artifacts/verify/avsync-align-1h.json",
+  "segment_csv": "artifacts/verify/avsync-align-1h.segments.csv",
+  "baseline_max_frames": 107.9700000000048,
+  "aligned_max_frames": 0.0,
+  "baseline_first_exceed_segment": {
+    "segment_index": 0,
+    "start_s": 0.0,
+    "end_s": 60.0,
+    "event_count": 60,
+    "first_offset_s": 0.0,
+    "last_offset_s": 0.059,
+    "max_abs_offset_s": 0.059,
+    "max_abs_frames": 1.77,
+    "slope_s_per_event": 0.001,
+    "threshold_frames": 1.0,
+    "within_threshold": false
+  },
+  "aligned_exceeding_segments": 0,
+  "tool_first_exceed_segment": 0,
+  "one_hour_linear_residual_frames": 0.0,
+  "median_runtime_ratio": 1.0164952352283418,
+  "alignment_scale": "1000/1001",
+  "passed": true,
+  "workdir": "/home/dev/build-80376/check-work/avsync-check-aur6_a7e"
+}

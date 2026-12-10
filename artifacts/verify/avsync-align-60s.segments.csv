@@ -1,0 +1,13 @@
+chain,segment_index,start_s,end_s,event_count,first_offset_s,last_offset_s,max_abs_offset_s,max_abs_frames,slope_s_per_event,threshold_frames,within_threshold
+baseline,0,0.0,10.0,10,0.0,0.009,0.009,0.27,0.001,1.0,True
+baseline,1,10.0,20.0,10,0.01,0.019,0.019,0.57,0.001,1.0,True
+baseline,2,20.0,30.0,10,0.02,0.029,0.029,0.87,0.001,1.0,True
+baseline,3,30.0,40.0,10,0.03,0.039,0.039,1.17,0.001,1.0,False
+baseline,4,40.0,50.0,10,0.04,0.049,0.049,1.47,0.001,1.0,False
+baseline,5,50.0,60.0,10,0.05,0.059,0.059,1.77,0.001,1.0,False
+aligned,0,0.0,10.0,10,0.0,0.0,0.0,0.0,0.0,1.0,True
+aligned,1,10.0,20.0,10,0.0,0.0,0.0,0.0,0.0,1.0,True
+aligned,2,20.0,30.0,10,0.0,0.0,0.0,0.0,0.0,1.0,True
+aligned,3,30.0,40.0,10,0.0,0.0,0.0,0.0,0.0,1.0,True
+aligned,4,40.0,50.0,10,0.0,0.0,0.0,0.0,0.0,1.0,True
+aligned,5,50.0,60.0,10,0.0,0.0,0.0,0.0,0.0,1.0,True
