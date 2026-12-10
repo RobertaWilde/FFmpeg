@@ -7,6 +7,8 @@ HEADERS = avfilter.h                                                    \
           version.h                                                     \
           version_major.h                                               \
 
+HEADERS-$(CONFIG_THUMBNAIL_GENERATOR) += thumbnail_generator.h
+
 OBJS = allfilters.o                                                     \
        audio.o                                                          \
        avfilter.o                                                       \
@@ -536,6 +538,7 @@ OBJS-$(CONFIG_THRESHOLD_FILTER)              += vf_threshold.o framesync.o
 OBJS-$(CONFIG_THUMBNAIL_FILTER)              += vf_thumbnail.o
 OBJS-$(CONFIG_THUMBNAIL_CUDA_FILTER)         += vf_thumbnail_cuda.o vf_thumbnail_cuda.ptx.o \
                                                 cuda/load_helper.o
+OBJS-$(CONFIG_THUMBNAIL_GENERATOR)           += thumbnail_generator.o
 OBJS-$(CONFIG_TILE_FILTER)                   += vf_tile.o
 OBJS-$(CONFIG_TILTANDSHIFT_FILTER)           += vf_tiltandshift.o
 OBJS-$(CONFIG_TINTERLACE_FILTER)             += vf_tinterlace.o

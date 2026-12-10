@@ -79,6 +79,11 @@ FATE_API_LIBAVFORMAT-$(call ALLYES, MP4_MUXER MOV_DEMUXER FILE_PROTOCOL) += fate
 fate-api-movenc-global-sidx: $(APITESTSDIR)/api-movenc-test$(EXESUF)
 fate-api-movenc-global-sidx: CMD = run $(APITESTSDIR)/api-movenc-test$(EXESUF) -s $(TARGET_PATH)/tests/data/fate/api-movenc-global-sidx.mp4
 
+FATE_API_LIBAVFILTER-$(call ALLYES, THUMBNAIL_GENERATOR MPEG4_ENCODER MPEG4_DECODER MJPEG_ENCODER MJPEG_DECODER MP4_MUXER MOV_DEMUXER M4V_MUXER M4V_DEMUXER AVI_MUXER AVI_DEMUXER FILE_PROTOCOL) += fate-api-thumbnail-generator
+fate-api-thumbnail-generator: $(APITESTSDIR)/api-thumbnail-generator-test$(EXESUF)
+fate-api-thumbnail-generator: CMD = run $(APITESTSDIR)/api-thumbnail-generator-test$(EXESUF)
+fate-api-thumbnail-generator: CMP = null
+
 FATE_API-$(HAVE_THREADS) += fate-api-threadmessage
 fate-api-threadmessage: $(APITESTSDIR)/api-threadmessage-test$(EXESUF)
 fate-api-threadmessage: CMD = run $(APITESTSDIR)/api-threadmessage-test$(EXESUF) 3 10 30 50 2 20 40
@@ -91,6 +96,7 @@ ifdef SAMPLES
 endif
 
 FATE_API-$(CONFIG_AVCODEC) += $(FATE_API_LIBAVCODEC-yes)
+FATE_API-$(CONFIG_AVFILTER) += $(FATE_API_LIBAVFILTER-yes)
 FATE_API-$(CONFIG_AVFORMAT) += $(FATE_API_LIBAVFORMAT-yes)
 FATE_API = $(FATE_API-yes)
 
