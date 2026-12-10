@@ -3322,6 +3322,11 @@ Mark the initial packet of each stream as discontinuity.
 Emit NIT table.
 @item omit_rai
 Disable writing of random access indicator.
+@item omit_null_packets
+Do not insert null packets to pad the transport stream to the configured
+@option{muxrate}. PCR pacing still follows the configured mux rate, but
+the unused capacity is not sent. This makes the transmitted bitrate follow
+the actual payload while preserving a constant mux-rate timeline.
 @end table
 
 @item mpegts_copyts @var{boolean}

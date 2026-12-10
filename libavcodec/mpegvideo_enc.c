@@ -2097,6 +2097,7 @@ int ff_mpv_encode_picture(AVCodecContext *avctx, AVPacket *pkt,
     MPVMainEncContext *const m = avctx->priv_data;
     MPVEncContext    *const s = &m->s;
     int stuffing_count, ret;
+    int omitted_filler_bits = 0;
     int seq_end = !pic_arg && m->seq_end;
     int context_count = s->c.slice_context_count;
 
@@ -2236,34 +2237,42 @@ vbv_retry:
 
         /* The sequence end code is part of the last picture's VBV size. */
         stuffing_count = ff_vbv_update(m, m->frame_bits + 32 * seq_end);
-        m->stuffing_bits = 8*stuffing_count;
+        m->stuffing_bits = m->cbr_padding ? 8*stuffing_count : 0;
         if (stuffing_count) {
-            if (put_bytes_left(&s->pb, 0) < stuffing_count + 50) {
-                av_log(avctx, AV_LOG_ERROR, "stuffing too large\n");
-                return -1;
-            }
+            if (!m->cbr_padding) {
+                /*
+                 * Keep the picture data identical to a CBR encode, but leave
+                 * the unused VBV capacity empty instead of padding it.
+                 */
+                omitted_filler_bits = 8 * stuffing_count;
+            } else {
+                if (put_bytes_left(&s->pb, 0) < stuffing_count + 50) {
+                    av_log(avctx, AV_LOG_ERROR, "stuffing too large\n");
+                    return -1;
+                }
 
-            switch (s->c.codec_id) {
-            case AV_CODEC_ID_MPEG1VIDEO:
-            case AV_CODEC_ID_MPEG2VIDEO:
-                while (stuffing_count--) {
-                    put_bits(&s->pb, 8, 0);
+                switch (s->c.codec_id) {
+                case AV_CODEC_ID_MPEG1VIDEO:
+                case AV_CODEC_ID_MPEG2VIDEO:
+                    while (stuffing_count--) {
+                        put_bits(&s->pb, 8, 0);
+                    }
+                break;
+                case AV_CODEC_ID_MPEG4:
+                    put_bits(&s->pb, 16, 0);
+                    put_bits(&s->pb, 16, 0x1C3);
+                    stuffing_count -= 4;
+                    while (stuffing_count--) {
+                        put_bits(&s->pb, 8, 0xFF);
+                    }
+                break;
+                default:
+                    av_log(avctx, AV_LOG_ERROR, "vbv buffer overflow\n");
+                    m->stuffing_bits = 0;
                 }
-            break;
-            case AV_CODEC_ID_MPEG4:
-                put_bits(&s->pb, 16, 0);
-                put_bits(&s->pb, 16, 0x1C3);
-                stuffing_count -= 4;
-                while (stuffing_count--) {
-                    put_bits(&s->pb, 8, 0xFF);
-                }
-            break;
-            default:
-                av_log(avctx, AV_LOG_ERROR, "vbv buffer overflow\n");
-                m->stuffing_bits = 0;
+                flush_put_bits(&s->pb);
+                m->frame_bits  = put_bits_count(&s->pb);
             }
-            flush_put_bits(&s->pb);
-            m->frame_bits  = put_bits_count(&s->pb);
         }
 
         if (seq_end) {
@@ -2284,7 +2293,7 @@ vbv_retry:
             int vbv_delay, min_delay;
             double inbits  = avctx->rc_max_rate *
                              av_q2d(avctx->time_base);
-            int    minbits = m->frame_bits - 8 *
+            int    minbits = m->frame_bits + omitted_filler_bits - 8 *
                              (m->vbv_delay_pos - 1);
             double bits    = m->rc_context.buffer_index + minbits - inbits;
             uint8_t *const vbv_delay_ptr = s->pb.buf + m->vbv_delay_pos;
@@ -2321,7 +2330,9 @@ vbv_retry:
                 return ret;
             }
         }
-        m->total_bits += m->frame_bits;
+        /* The omitted filler still consumes the configured budget in the
+         * rate-control model, so following pictures keep the same quantizers. */
+        m->total_bits += m->frame_bits + omitted_filler_bits;
 
         pkt->pts = s->c.cur_pic.ptr->f->pts;
         pkt->duration = s->c.cur_pic.ptr->f->duration;

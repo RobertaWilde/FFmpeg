@@ -3938,6 +3938,10 @@ For maximum compatibility, use @samp{component}.
 @item a53cc @var{boolean}
 Import closed captions (which must be ATSC compatible format) into output.
 Default is 1 (on).
+@item cbr_padding @var{boolean}
+Pad the bitstream with filler data to keep a constant bitrate. Disabled by
+default so static scenes can fall below the configured CBR rate and only
+use the bandwidth they need.
 @end table
 
 @section NVENC encoders

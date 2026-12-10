@@ -121,6 +121,14 @@ in the ratecontrol equation. Recommended range for default rc_eq:
 @item qblur @var{float} (@emph{encoding,video})
 Set video quantizer scale blur (VBR).
 
+@item cbr_padding @var{boolean} (@emph{encoding,video})
+Write the filler bits that the MPEG-1/2/4 rate control inserts to keep the
+bitrate constant. When disabled, the picture bitstream is unchanged, but
+unused VBV capacity is left empty, so static scenes can consume less than
+the configured bitrate. This is useful for live streaming, where the
+configured bitrate is a bandwidth budget rather than a requirement to pad
+every frame. The default is 0.
+
 @item qmin @var{integer} (@emph{encoding,video})
 Set min video quantizer scale (VBR). Must be included between -1 and
 69, default value is 2.

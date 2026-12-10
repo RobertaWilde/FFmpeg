@@ -1,0 +1,6 @@
+static/motion bandwidth and quality:
+  static   1900.0 ->     61.4 kbit/s, PSNR 73.672 -> 73.672 dB
+  motion   2077.0 ->   2077.0 kbit/s, PSNR 44.288 -> 44.288 dB
+MPEG-TS static muxrate 2098.1 -> 162.3 kbit/s
+long run  15.1 -> 15.4 kbit/s over 2.0 h, frames=180000
+LIVE_BUDGET_OK

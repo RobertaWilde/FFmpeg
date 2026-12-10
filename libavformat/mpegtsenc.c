@@ -121,6 +121,7 @@ typedef struct MpegTSWrite {
 #define MPEGTS_FLAG_DISCONT         0x10
 #define MPEGTS_FLAG_NIT             0x20
 #define MPEGTS_FLAG_OMIT_RAI        0x40
+#define MPEGTS_FLAG_OMIT_NULL_PACKETS 0x80
     int flags;
     int copyts;
     int tables_version;
@@ -1463,8 +1464,16 @@ static int write_pcr_bits(uint8_t *buf, int64_t pcr)
 /* Write a single null transport stream packet */
 static void mpegts_insert_null_packet(AVFormatContext *s)
 {
+    MpegTSWrite *ts = s->priv_data;
     uint8_t *q;
     uint8_t buf[TS_PACKET_SIZE];
+
+    if (ts->flags & MPEGTS_FLAG_OMIT_NULL_PACKETS) {
+        /* Keep PCR pacing as if the packet had been sent, but leave the
+         * unused transport capacity off the wire. */
+        ts->total_size += TS_PACKET_SIZE;
+        return;
+    }
 
     q    = buf;
     *q++ = SYNC_BYTE;
@@ -2523,6 +2532,8 @@ static const AVOption options[] = {
       0, AV_OPT_TYPE_CONST, { .i64 = MPEGTS_FLAG_NIT}, 0, INT_MAX, ENC, .unit = "mpegts_flags" },
     { "omit_rai", "Disable writing of random access indicator",
       0, AV_OPT_TYPE_CONST, { .i64 = MPEGTS_FLAG_OMIT_RAI }, 0, INT_MAX, ENC, .unit = "mpegts_flags" },
+    { "omit_null_packets", "Do not pad the stream with null packets",
+      0, AV_OPT_TYPE_CONST, { .i64 = MPEGTS_FLAG_OMIT_NULL_PACKETS }, 0, INT_MAX, ENC, .unit = "mpegts_flags" },
     { "mpegts_copyts", "don't offset dts/pts", OFFSET(copyts), AV_OPT_TYPE_BOOL, { .i64 = -1 }, -1, 1, ENC },
     { "tables_version", "set PAT, PMT, SDT and NIT version", OFFSET(tables_version), AV_OPT_TYPE_INT, { .i64 = 0 }, 0, 31, ENC },
     { "omit_video_pes_length", "Omit the PES packet length for video packets",
