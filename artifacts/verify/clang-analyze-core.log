@@ -1,0 +1,3 @@
+gcc: error: unrecognized command-line option ‘--analyze’; did you mean ‘--analyzer’?
+gcc: error: unrecognized command-line option ‘-Xanalyzer’; did you mean ‘-fanalyzer’?
+gcc: error: unrecognized command-line option ‘-analyzer-output=text’

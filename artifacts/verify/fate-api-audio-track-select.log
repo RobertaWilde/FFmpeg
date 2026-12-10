@@ -1,0 +1,8 @@
+make: Entering directory '/home/dev/build-76681'
+CC	tests/api/api-audio-track-select-test.o
+CC	libavformat/audio_track_selector.o
+CC	libavformat/audio_track_selector_av.o
+AR	libavformat/libavformat.a
+LD	tests/api/api-audio-track-select-test
+TEST    api-audio-track-select
+make: Leaving directory '/home/dev/build-76681'

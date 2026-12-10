@@ -5,10 +5,14 @@ HEADERS = avformat.h                                                    \
           avio.h                                                        \
           version.h                                                     \
           version_major.h                                               \
+          audio_track_selector.h                                        \
+          audio_track_selector_av.h                                     \
 
 OBJS = allformats.o         \
        av1.o                \
        avlanguage.o         \
+       audio_track_selector.o      \
+       audio_track_selector_av.o   \
        avformat.o           \
        avio.o               \
        aviobuf.o            \

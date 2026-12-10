@@ -1,0 +1,30 @@
+[1/2] Whitespace check
+[2/2] Standalone checks plus FFmpeg API/FATE integration
++ gcc -std=c17 -Wall -Wextra -Wshadow -Wconversion -Werror -D_POSIX_C_SOURCE=200809L -DATS_DISABLE_AV_ADAPTER -DATS_ENABLE_PTHREAD -I /home/dev/feedback/uid76681 -O2 /home/dev/feedback/uid76681/tests/api/api-audio-track-select-test.c /home/dev/feedback/uid76681/libavformat/audio_track_selector.c -lpthread -o /tmp/audio-track-selector-check/ats-test
++ /tmp/audio-track-selector-check/ats-test
++ gcc -std=c17 -Wall -Wextra -Wshadow -Wconversion -Werror -D_POSIX_C_SOURCE=200809L -DATS_DISABLE_AV_ADAPTER -DATS_ENABLE_PTHREAD -I /home/dev/feedback/uid76681 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer /home/dev/feedback/uid76681/tests/api/api-audio-track-select-test.c /home/dev/feedback/uid76681/libavformat/audio_track_selector.c -lpthread -o /tmp/audio-track-selector-check/ats-asan
++ /tmp/audio-track-selector-check/ats-asan
++ gcc -std=c17 -Wall -Wextra -Wshadow -Wconversion -Werror -D_POSIX_C_SOURCE=200809L -DATS_DISABLE_AV_ADAPTER -DATS_ENABLE_PTHREAD -I /home/dev/feedback/uid76681 -O1 -g -fsanitize=thread -fno-omit-frame-pointer /home/dev/feedback/uid76681/tests/api/api-audio-track-select-test.c /home/dev/feedback/uid76681/libavformat/audio_track_selector.c -lpthread -o /tmp/audio-track-selector-check/ats-tsan
++ /tmp/audio-track-selector-check/ats-tsan
++ gcc -std=c17 -Wall -Wextra -Wshadow -Wconversion -Werror -D_POSIX_C_SOURCE=200809L -DATS_DISABLE_AV_ADAPTER -DATS_ENABLE_PTHREAD -I /home/dev/feedback/uid76681 -O3 -DNDEBUG /home/dev/feedback/uid76681/tests/api/api-audio-track-select-test.c /home/dev/feedback/uid76681/libavformat/audio_track_selector.c -lpthread -o /tmp/audio-track-selector-check/ats-bench
++ /tmp/audio-track-selector-check/ats-bench --bench-strict
+{
+  "component": "libavformat/audio_track_selector",
+  "threshold_ratio": 1.05,
+  "reference_implementation": "straightforward same-policy string selector",
+  "reference_cycle_ratio": 0.0571,
+  "legacy_ffmpeg_style_scalar_ratio_informational": 13.8404,
+  "new_median_cycles_per_decision": 4595,
+  "reference_median_cycles_per_decision": 80535,
+  "pass": true,
+  "functional_checks": 2114,
+  "sanitizers": [
+    "address",
+    "undefined",
+    "thread"
+  ]
+}
++ make -C /home/dev/build-76681 fate-api-audio-track-select
++ /home/dev/build-76681/tests/api/api-audio-track-select-test
+AUDIO_TRACK_SELECTOR_CHECK: PASS report=/home/dev/feedback/uid76681/artifacts/verify/audio-track-selector-report.json
+AUDIO_TRACK_SELECTOR_VERIFY_OK

@@ -1,0 +1,5 @@
+stream|index=0|codec_name=mpeg4|codec_type=video|disposition:default=0|disposition:comment=0
+stream|index=1|codec_name=pcm_s16le|codec_type=audio|sample_rate=48000|channels=1|disposition:default=0|disposition:comment=0|tag:language=eng|tag:title=English Main
+stream|index=2|codec_name=pcm_s16le|codec_type=audio|sample_rate=48000|channels=1|disposition:default=1|disposition:comment=0|tag:language=chi|tag:title=Chinese Main
+stream|index=3|codec_name=pcm_s16le|codec_type=audio|sample_rate=48000|channels=1|disposition:default=1|disposition:comment=1|tag:language=eng|tag:title=English Commentary
+stream|index=4|codec_name=pcm_s16le|codec_type=audio|sample_rate=48000|channels=1|disposition:default=0|disposition:comment=1|tag:language=en!!!x|tag:title=Forged Commentary

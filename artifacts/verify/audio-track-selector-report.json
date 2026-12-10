@@ -1,0 +1,16 @@
+{
+  "component": "libavformat/audio_track_selector",
+  "threshold_ratio": 1.05,
+  "reference_implementation": "straightforward same-policy string selector",
+  "reference_cycle_ratio": 0.0571,
+  "legacy_ffmpeg_style_scalar_ratio_informational": 13.8404,
+  "new_median_cycles_per_decision": 4595,
+  "reference_median_cycles_per_decision": 80535,
+  "pass": true,
+  "functional_checks": 2114,
+  "sanitizers": [
+    "address",
+    "undefined",
+    "thread"
+  ]
+}

@@ -1,0 +1,7 @@
+bench round=0 new_cycles=5864 legacy_cycles=431 legacy_ratio=13.6056 ref_cycles=95301 ref_ratio=0.0615 new_ns=1543 legacy_ns=113 ref_ns=25079 ref_ns_ratio=0.0615
+bench round=1 new_cycles=4686 legacy_cycles=332 legacy_ratio=14.1145 ref_cycles=80535 ref_ratio=0.0582 new_ns=1233 legacy_ns=87 ref_ns=21194 ref_ns_ratio=0.0582
+bench round=2 new_cycles=4182 legacy_cycles=332 legacy_ratio=12.5964 ref_cycles=79130 ref_ratio=0.0528 new_ns=1100 legacy_ns=87 ref_ns=20824 ref_ns_ratio=0.0528
+bench round=3 new_cycles=4595 legacy_cycles=307 legacy_ratio=14.9674 ref_cycles=75846 ref_ratio=0.0606 new_ns=1209 legacy_ns=80 ref_ns=19960 ref_ns_ratio=0.0606
+bench round=4 new_cycles=4267 legacy_cycles=337 legacy_ratio=12.6617 ref_cycles=83240 ref_ratio=0.0513 new_ns=1123 legacy_ns=88 ref_ns=21906 ref_ns_ratio=0.0513
+BENCH_SUMMARY new_median_cycles=4595 legacy_median_cycles=332 legacy_cycle_ratio=13.8404 reference_median_cycles=80535 reference_cycle_ratio=0.0571 new_median_ns=1209 legacy_median_ns=87 legacy_ns_ratio=13.8966 reference_median_ns=21194 reference_ns_ratio=0.0570 threshold=1.05 checksum=105000000
+AUDIO_TRACK_SELECTOR_BENCH: RESULT: PASS reference_ratio=0.0571 legacy_informational_ratio=13.8404
