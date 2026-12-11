@@ -1,0 +1,24 @@
+Input #0, lavfi, from 'testsrc2=size=160x120:rate=25:duration=30':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 160x120 [SAR 1:1 DAR 4:3], 25 fps, 25 tbr, 25 tbn
+Input #1, lavfi, from 'sine=frequency=440:sample_rate=8000:duration=30':
+  Duration: N/A, start: 0.000000, bitrate: 128 kb/s
+  Stream #1:0: Audio: pcm_s16le, 8000 Hz, mono, s16, 128 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> mpeg4 (native))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[graph -1 input from stream 0:0 @ 0x7d6b88002ec0] Input has no chroma sample location, assuming left
+[mpeg4 @ 0x575874044440] too many threads/slices (9), reducing to 8
+Output #0, rrec, to '/home/dev/feedback/uid82167/artifacts/rrec-verify/tmpfs-run/recovery/killed.rrec':
+  Metadata:
+    encoder         : Lavf63.21.102
+  Stream #0:0: Video: mpeg4, yuv420p(tv, progressive), 160x120 [SAR 1:1 DAR 4:3], q=2-31, 200 kb/s, 25 fps, 25 tbn
+    Metadata:
+      encoder         : Lavc63.30.100 mpeg4
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/200000 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC), 8000 Hz, mono, fltp, 32 kb/s
+    Metadata:
+      encoder         : Lavc63.30.100 aac
+frame=   25 fps=0.0 q=12.0 size=      23KiB time=00:00:01.66 bitrate= 111.4kbits/s speed=3.33x elapsed=0:00:00.50    frame=   38 fps= 38 q=12.0 size=      35KiB time=00:00:01.66 bitrate= 172.3kbits/s speed=1.66x elapsed=0:00:01.00    

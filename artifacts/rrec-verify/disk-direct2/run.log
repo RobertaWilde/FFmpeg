@@ -1,0 +1,2 @@
+FAIL tmpfs-enospc-and-fallback: name 'RREC_TRAILER_SPACE_STOP' is not defined
+REPORT /home/dev/feedback/uid82167/artifacts/rrec-verify/disk-direct2/disk-report.json passed=0 failed=1

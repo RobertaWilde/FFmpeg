@@ -1,0 +1,26 @@
+Input #0, lavfi, from 'testsrc2=size=320x240:rate=25:duration=12':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 320x240 [SAR 1:1 DAR 4:3], 25 fps, 25 tbr, 25 tbn
+Input #1, lavfi, from 'sine=frequency=440:sample_rate=8000:duration=12':
+  Duration: N/A, start: 0.000000, bitrate: 128 kb/s
+  Stream #1:0: Audio: pcm_s16le, 8000 Hz, mono, s16, 128 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> mpeg4 (native))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[graph -1 input from stream 0:0 @ 0x74ff88002ec0] Input has no chroma sample location, assuming left
+[mpeg4 @ 0x65192795a440] too many threads/slices (16), reducing to 15
+Output #0, rrec, to '/home/dev/feedback/uid82167/artifacts/rrec-verify/tmpfs-run2/concurrency/shared.rrec':
+  Metadata:
+    encoder         : Lavf63.21.102
+  Stream #0:0: Video: mpeg4, yuv420p(tv, progressive), 320x240 [SAR 1:1 DAR 4:3], q=2-31, 200 kb/s, 25 fps, 25 tbn
+    Metadata:
+      encoder         : Lavc63.30.100 mpeg4
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/200000 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC), 8000 Hz, mono, fltp, 32 kb/s
+    Metadata:
+      encoder         : Lavc63.30.100 aac
+frame=   25 fps=0.0 q=12.0 size=       0KiB time=00:00:01.66 bitrate=   0.2kbits/s speed=3.33x elapsed=0:00:00.50    frame=   38 fps= 38 q=12.0 size=       0KiB time=00:00:01.66 bitrate=   0.2kbits/s speed=1.66x elapsed=0:00:01.00    frame=   50 fps= 33 q=12.0 size=      91KiB time=00:00:02.56 bitrate= 290.6kbits/s speed=1.71x elapsed=0:00:01.50    frame=   63 fps= 31 q=12.0 size=      91KiB time=00:00:03.45 bitrate= 215.3kbits/s speed=1.73x elapsed=0:00:02.00    frame=   75 fps= 30 q=12.0 size=      91KiB time=00:00:03.45 bitrate= 215.3kbits/s speed=1.38x elapsed=0:00:02.50    frame=   88 fps= 29 q=12.0 size=      91KiB time=00:00:04.35 bitrate= 170.9kbits/s speed=1.45x elapsed=0:00:03.00    frame=  101 fps= 29 q=12.0 size=     197KiB time=00:00:04.35 bitrate= 371.3kbits/s speed=1.24x elapsed=0:00:03.50    frame=  113 fps= 28 q=12.0 size=     197KiB time=00:00:05.24 bitrate= 307.9kbits/s speed=1.31x elapsed=0:00:04.00    frame=  126 fps= 28 q=12.0 size=     197KiB time=00:00:05.24 bitrate= 307.9kbits/s speed=1.17x elapsed=0:00:04.50    frame=  138 fps= 28 q=12.0 size=     197KiB time=00:00:06.14 bitrate= 263.0kbits/s speed=1.23x elapsed=0:00:05.00    frame=  151 fps= 27 q=12.0 size=     303KiB time=00:00:06.14 bitrate= 404.2kbits/s speed=1.12x elapsed=0:00:05.50    frame=  163 fps= 27 q=12.0 size=     303KiB time=00:00:07.04 bitrate= 352.7kbits/s speed=1.17x elapsed=0:00:06.00    frame=  176 fps= 27 q=12.0 size=     303KiB time=00:00:07.93 bitrate= 312.9kbits/s speed=1.22x elapsed=0:00:06.50    frame=  188 fps= 27 q=12.0 size=     303KiB time=00:00:07.93 bitrate= 312.9kbits/s speed=1.13x elapsed=0:00:07.00    frame=  201 fps= 27 q=12.0 size=     416KiB time=00:00:08.83 bitrate= 385.7kbits/s speed=1.18x elapsed=0:00:07.50    frame=  213 fps= 27 q=12.0 size=     416KiB time=00:00:08.83 bitrate= 385.7kbits/s speed= 1.1x elapsed=0:00:08.00    frame=  226 fps= 27 q=12.0 size=     416KiB time=00:00:09.72 bitrate= 350.2kbits/s speed=1.14x elapsed=0:00:08.50    frame=  238 fps= 26 q=12.0 size=     416KiB time=00:00:09.72 bitrate= 350.2kbits/s speed=1.08x elapsed=0:00:09.00    frame=  251 fps= 26 q=12.0 size=     519KiB time=00:00:10.62 bitrate= 400.0kbits/s speed=1.12x elapsed=0:00:09.50    frame=  263 fps= 26 q=12.0 size=     519KiB time=00:00:10.62 bitrate= 400.0kbits/s speed=1.06x elapsed=0:00:10.00    frame=  276 fps= 26 q=12.0 size=     519KiB time=00:00:11.52 bitrate= 368.9kbits/s speed= 1.1x elapsed=0:00:10.50    frame=  288 fps= 26 q=12.0 size=     519KiB time=00:00:11.52 bitrate= 368.9kbits/s speed=1.05x elapsed=0:00:11.00    [out#0/rrec @ 0x651927959340] video:561KiB audio:45KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  300 fps= 26 q=12.0 Lsize=N/A time=00:00:12.00 bitrate=N/A speed=1.05x elapsed=0:00:11.46    
+[aac @ 0x651927961140] Qavg: 0.014  Tr: 1.1%  TNS(L): 0.0%  TNS(S): 0.0%  M/S: 0.0%  I/S: 0.0%  PNS: 0.0%

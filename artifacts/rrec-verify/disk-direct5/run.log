@@ -1,0 +1,2 @@
+PASS tmpfs-enospc-and-fallback (1.462s) {"space_stop_packets": 616, "space_stop_repaired_packets": 616, "fallback_primary_packets": 640, "fallback_continuation_packets": 346, "reference_packets": 986, "combined_packets": 986}
+REPORT /home/dev/feedback/uid82167/artifacts/rrec-verify/disk-direct5/disk-report.json passed=1 failed=0

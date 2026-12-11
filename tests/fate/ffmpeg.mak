@@ -697,3 +697,10 @@ fate-ffmpeg-input-t-reinit-aresample: CMD = framecrc -auto_conversion_filters -c
 
 FATE_FFMPEG-$(call TRANSCODE, MPEG2VIDEO, MPEG1SYSTEM MPEGPS, LAVFI_INDEV TESTSRC2_FILTER) += fate-ffmpeg-reinit-opts
 fate-ffmpeg-reinit-opts: CMD = transcode lavfi "testsrc2=s=128x128:r=25:d=2,format=yuv420p" mpeg "-c:v mpeg2video -g 50 -b:v 200k -reinit_opts:v pts=960000|b=400k" "-c:v copy"
+
+# RREC is a crash-safe recording container with periodic indexes, process
+# locking and low-space handling.  This target drives the repository checker
+# against the built ffmpeg/ffprobe binaries and validates recovered indexes.
+FATE_FFMPEG_FFPROBE-$(call ALLYES, FFMPEG FFPROBE RREC_MUXER RREC_DEMUXER MPEG4_ENCODER MPEG4_DECODER AAC_ENCODER AAC_DECODER WRAPPED_AVFRAME_DECODER TESTSRC2_FILTER SINE_FILTER ARESAMPLE_FILTER LAVFI_INDEV FILE_PROTOCOL NULL_MUXER) += fate-ffmpeg-rrec-reliability
+fate-ffmpeg-rrec-reliability: CMP = null
+fate-ffmpeg-rrec-reliability: CMD = python3 $(SRC_PATH)/tests/rrec_check.py --fate --ffmpeg $(TARGET_PATH)/ffmpeg$(PROGSSUF)$(EXESUF) --ffprobe $(TARGET_PATH)/ffprobe$(PROGSSUF)$(EXESUF) --work-dir $(TARGET_PATH)/tests/data/fate/rrec-reliability --report $(TARGET_PATH)/tests/data/fate/rrec-reliability-report.json

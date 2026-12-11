@@ -421,6 +421,8 @@ extern const FFInputFormat  ff_rpl_demuxer;
 extern const FFInputFormat  ff_rsd_demuxer;
 extern const FFInputFormat  ff_rso_demuxer;
 extern const FFOutputFormat ff_rso_muxer;
+extern const FFInputFormat  ff_rrec_demuxer;
+extern const FFOutputFormat ff_rrec_muxer;
 extern const FFInputFormat  ff_rtp_demuxer;
 extern const FFOutputFormat ff_rtp_muxer;
 extern const FFOutputFormat ff_rtp_mpegts_muxer;

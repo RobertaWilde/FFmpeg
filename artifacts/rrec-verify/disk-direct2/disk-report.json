@@ -1,0 +1,18 @@
+{
+  "uid": "82167",
+  "ffmpeg": "/home/dev/feedback/uid82167/ffmpeg",
+  "ffprobe": "/home/dev/feedback/uid82167/ffprobe",
+  "work_dir": "/home/dev/feedback/uid82167/artifacts/rrec-verify/disk-direct2",
+  "elapsed_seconds": 0.26,
+  "passed": 0,
+  "failed": 1,
+  "results": [
+    {
+      "name": "tmpfs-enospc-and-fallback",
+      "status": "fail",
+      "seconds": 0.259,
+      "error": "name 'RREC_TRAILER_SPACE_STOP' is not defined",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/feedback/uid82167/tests/rrec_check.py\", line 383, in check\n    detail = function() or {}\n             ~~~~~~~~^^\n  File \"/home/dev/feedback/uid82167/tests/rrec_check.py\", line 911, in <lambda>\n    result = suite.check(\"tmpfs-enospc-and-fallback\", lambda: suite.run_disk_case(mount_dir))\n                                                              ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/dev/feedback/uid82167/tests/rrec_check.py\", line 836, in run_disk_case\n    if stop_parsed[\"trailer\"] is None or not (stop_parsed[\"trailer\"][\"flags\"] & RREC_TRAILER_SPACE_STOP):\n                                                                                ^^^^^^^^^^^^^^^^^^^^^^^\nNameError: name 'RREC_TRAILER_SPACE_STOP' is not defined\n"
+    }
+  ]
+}

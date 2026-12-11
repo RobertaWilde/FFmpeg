@@ -1,0 +1,2 @@
+FAIL tmpfs-enospc-and-fallback: low-space stop unexpectedly returned success
+REPORT /home/dev/feedback/uid82167/artifacts/rrec-verify/disk-direct/disk-report.json passed=0 failed=1

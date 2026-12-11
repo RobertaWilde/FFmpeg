@@ -1,0 +1,9 @@
+Input #0, lavfi, from 'testsrc2=size=160x120:rate=25:duration=3':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 160x120 [SAR 1:1 DAR 4:3], 25 fps, 25 tbr, 25 tbn
+Input #1, lavfi, from 'sine=frequency=440:sample_rate=8000:duration=3':
+  Duration: N/A, start: 0.000000, bitrate: 128 kb/s
+  Stream #1:0: Audio: pcm_s16le, 8000 Hz, mono, s16, 128 kb/s
+[vist#0:0/wrapped_avframe @ 0x59881406d540] Decoding requested, but no decoder found for: wrapped_avframe
+Error opening output file artifacts/rrec-verify/smoke2/a.rrec.
+Error opening output files: Invalid argument

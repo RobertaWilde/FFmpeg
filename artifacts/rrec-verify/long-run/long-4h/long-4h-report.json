@@ -1,0 +1,32 @@
+{
+  "generation_seconds": 19.38,
+  "bytes": 26851044,
+  "parsed_packets": 126901,
+  "ffprobe_packet_counts": {
+    "video": 14400,
+    "audio": 112501
+  },
+  "index_entries": 126901,
+  "blocks": 496,
+  "timeline": {
+    "0": {
+      "packets": 14400,
+      "last_dts": 14400,
+      "time_base": [
+        1,
+        1
+      ],
+      "estimated_seconds": 14400.0
+    },
+    "1": {
+      "packets": 112501,
+      "last_dts": 115200000,
+      "time_base": [
+        1,
+        8000
+      ],
+      "estimated_seconds": 14400.0
+    }
+  },
+  "monotonic_dts": true
+}

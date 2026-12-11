@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid82167",
+  "B": "/home/dev/feedback/uid82167",
+  "sha": "0399e54f8d667c9b8ce19337fa2516f1b4c8c2e8",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "FFmpeg",
+    "repo": "FFmpeg",
+    "sha": "0399e54f8d667c9b8ce19337fa2516f1b4c8c2e8"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "FFmpeg",
+    "cloneUrl": "https://github.com/RobertaWilde/FFmpeg.git"
+  },
+  "at": "2026-12-11T19:32:33.576Z"
+}

@@ -1,0 +1,24 @@
+{
+  "source_bytes": 26851044,
+  "truncated_bytes": 13425522,
+  "truncated_parse_packets": 63488,
+  "truncated_index_entries": 63232,
+  "truncated_errors": [
+    "truncated index record"
+  ],
+  "truncated_unindexed_packets": 256,
+  "truncated_ffprobe_counts": {
+    "video": 7205,
+    "audio": 56283
+  },
+  "repair_seconds": 0.58,
+  "repaired_bytes": 13437117,
+  "repaired_packets": 63488,
+  "repaired_index_entries": 63488,
+  "repaired_blocks": 248,
+  "repaired_ffprobe_counts": {
+    "video": 7205,
+    "audio": 56283
+  },
+  "decode_seconds": 16.54
+}

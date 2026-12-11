@@ -1,0 +1,13 @@
+FAIL basic-roundtrip-index: 'streams'
+FAIL crash-kill-and-truncation-repair: decode failed for /home/dev/feedback/uid82167/artifacts/rrec-verify/fate-run/recovery/killed.rrec: [vost#0:0 @ 0x591f34cc1a80] Automatic encoder selection failed Default encoder for format null (codec wrapped_avframe) is probably disabled. Please choose an encoder manually.
+[vost#0:0 @ 0x591f34cc1a80] Error selecting an encoder
+Error opening output file -.
+Error opening output files: Encoder not found
+
+PASS concurrent-writers-and-lock (11.593s) {"distinct_packets": [133, 133], "same_path_contender_rc": 245, "shared_packets": 395, "lock_reused_after_exit": true}
+FAIL write-limit-recovery: repair after write limit failed: [out#0/rrec @ 0x5f563ecc1a00] Output file does not contain any stream
+Error opening output file /home/dev/feedback/uid82167/artifacts/rrec-verify/fate-run/disk-rlimit/rlimit-repaired.rrec.
+Error opening output files: Invalid argument
+
+PASS performance-overhead (0.0s) {"skipped": "FATE mode runs functional checks; use --long/normal for benchmark"}
+REPORT artifacts/rrec-verify/fate-report.json passed=2 failed=3

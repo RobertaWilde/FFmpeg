@@ -1,0 +1,26 @@
+Input #0, lavfi, from 'testsrc2=size=160x120:rate=25:duration=4':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 160x120 [SAR 1:1 DAR 4:3], 25 fps, 25 tbr, 25 tbn
+Input #1, lavfi, from 'sine=frequency=440:sample_rate=8000:duration=4':
+  Duration: N/A, start: 0.000000, bitrate: 128 kb/s
+  Stream #1:0: Audio: pcm_s16le, 8000 Hz, mono, s16, 128 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> mpeg4 (native))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[graph -1 input from stream 0:0 @ 0x7cb9c0002ec0] Input has no chroma sample location, assuming left
+[mpeg4 @ 0x654677a3a480] too many threads/slices (9), reducing to 8
+Output #0, rrec, to '/home/dev/feedback/uid82167/artifacts/rrec-verify/final-validation/concurrency/run-442383-1797021264890153650/distinct-2.rrec':
+  Metadata:
+    encoder         : Lavf63.21.102
+  Stream #0:0: Video: mpeg4, yuv420p(tv, progressive), 160x120 [SAR 1:1 DAR 4:3], q=2-31, 200 kb/s, 25 fps, 25 tbn
+    Metadata:
+      encoder         : Lavc63.30.100 mpeg4
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/200000 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC), 8000 Hz, mono, fltp, 32 kb/s
+    Metadata:
+      encoder         : Lavc63.30.100 aac
+[out#0/rrec @ 0x654677a39340] video:80KiB audio:14KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  100 fps=0.0 q=12.0 Lsize=N/A time=00:00:04.00 bitrate=N/A speed=77.2x elapsed=0:00:00.05    
+[aac @ 0x654677a41100] Qavg: 0.038  Tr: 3.0%  TNS(L): 0.0%  TNS(S): 0.0%  M/S: 0.0%  I/S: 0.0%  PNS: 0.0%

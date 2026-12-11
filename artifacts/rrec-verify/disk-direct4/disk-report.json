@@ -1,0 +1,24 @@
+{
+  "uid": "82167",
+  "ffmpeg": "/home/dev/feedback/uid82167/ffmpeg",
+  "ffprobe": "/home/dev/feedback/uid82167/ffprobe",
+  "work_dir": "/home/dev/feedback/uid82167/artifacts/rrec-verify/disk-direct4",
+  "elapsed_seconds": 1.213,
+  "passed": 1,
+  "failed": 0,
+  "results": [
+    {
+      "name": "tmpfs-enospc-and-fallback",
+      "status": "pass",
+      "seconds": 1.212,
+      "detail": {
+        "space_stop_packets": 616,
+        "space_stop_repaired_packets": 616,
+        "fallback_primary_packets": 640,
+        "fallback_continuation_packets": 346,
+        "reference_packets": 986,
+        "combined_packets": 986
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+Input #0, lavfi, from 'testsrc2=size=160x120:rate=25:duration=3':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 160x120 [SAR 1:1 DAR 4:3], 25 fps, 25 tbr, 25 tbn
+Input #1, lavfi, from 'sine=frequency=440:sample_rate=8000:duration=3':
+  Duration: N/A, start: 0.000000, bitrate: 128 kb/s
+  Stream #1:0: Audio: pcm_s16le, 8000 Hz, mono, s16, 128 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> mpeg4 (native))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[graph -1 input from stream 0:0 @ 0x785c20002ec0] Input has no chroma sample location, assuming left
+'aresample' filter not present, cannot convert formats.
+Link 'Parsed_anull_0.default' -> 'format_out_#0:1.default':
+  Sample formats:
+    src: s16
+    dst: fltp
+[af#0:1 @ 0x653d16549800] Error reinitializing filters!
+[af#0:1 @ 0x653d16549800] Task finished with error: Invalid argument
+[af#0:1 @ 0x653d16549800] Terminating thread with error: Invalid argument
+[mpeg4 @ 0x653d16542540] too many threads/slices (9), reducing to 8
+[aost#0:1/aac @ 0x653d16548840] [enc:aac @ 0x653d16549180] Could not open encoder before EOF
+[aost#0:1/aac @ 0x653d16548840] Task finished with error: Invalid argument
+[aost#0:1/aac @ 0x653d16548840] Terminating thread with error: Invalid argument
+[out#0/rrec @ 0x653d16541440] Nothing was written into output file, because at least one of its streams received no packets.
+frame=    0 fps=0.0 q=12.0 Lsize=       0KiB time=00:00:00.04 bitrate=   0.0kbits/s speed=9.03x elapsed=0:00:00.00    
+Conversion failed!

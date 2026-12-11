@@ -1,0 +1,16 @@
+{
+  "scenario": "reserve_bytes=0 on 256 KiB tmpfs; actual kernel ENOSPC",
+  "record_rc": 228,
+  "probe_rc": 0,
+  "repair_rc": 0,
+  "repaired_probe_rc": 0,
+  "damaged_ffprobe_counts": {
+    "video": 71,
+    "audio": 23
+  },
+  "repaired_ffprobe_counts": {
+    "video": 71,
+    "audio": 23
+  },
+  "record_log_tail": "No space left on device; RREC index trailer write failed as expected on full volume"
+}

@@ -3578,6 +3578,56 @@ ffmpeg -f lavfi -i "movie=INPUT.mkv[out+subcc]" -map 0:s:0 -c:s copy -f rcwt CC.
 @end example
 @end itemize
 
+@anchor{rrec}
+@section rrec
+
+RREC is a robust recording container designed for very long captures.
+Packets are stored in framed blocks.  Each closed block contains a compact
+index of its packets, and a final master directory records the block and
+index offsets.  All offsets and lengths are 64-bit, so a multi-hour recording
+can grow beyond 4 GiB without a 32-bit index overflow.  Packet records carry
+a CRC-32 value, and a torn record at the end of an interrupted file is ignored
+while all complete preceding packets remain readable.
+
+The muxer uses an exclusive advisory lock on @file{OUTPUT.rrec.lock} before
+creating or truncating @file{OUTPUT.rrec}.  A second recorder using the same
+path fails immediately instead of truncating or interleaving the active file.
+
+It accepts the following options:
+
+@table @option
+@item checkpoint_packets @var{integer}
+Write a block index after this many packets.  The default is 256.  Smaller
+values shorten the amount of work rescanned after an interruption at the cost
+of a small amount of index overhead.
+
+@item reserve_bytes @var{integer64}
+Keep at least this many bytes free on the recording volume.  The default is
+1 MiB.  When the available space drops below the next write plus this reserve,
+the current block and master index are finalized.  If @option{fallback} is
+set, recording continues in that alternate RREC file; otherwise the recorder
+stops with @code{ENOSPC} and leaves a valid recoverable prefix.
+
+@item fallback @var{filename}
+Alternate RREC path used when the primary volume reaches the configured free
+space reserve.  The primary file receives a continuation trailer containing
+the fallback path, and the fallback file contains its own stream headers and
+complete index hierarchy.
+@end table
+
+Record audio and video with the default codecs:
+@example
+ffmpeg -f lavfi -i testsrc2=size=640x480:rate=25 -f lavfi -i sine \
+  -map 0:v -map 1:a -c:v mpeg4 -c:a aac -f rrec recording.rrec
+@end example
+
+Repair an interrupted or truncated recording by remuxing its recoverable
+packets into a clean RREC file (or another container):
+@example
+ffmpeg -i interrupted.rrec -map 0 -c copy repaired.rrec
+ffprobe -count_packets -show_streams repaired.rrec
+@end example
+
 @anchor{segment}
 @section segment, stream_segment, ssegment
 

@@ -1,0 +1,46 @@
+{
+  "mux_copy_samples_seconds": {
+    "matroska_copy": [
+      0.0532,
+      0.0527,
+      0.0496,
+      0.0523,
+      0.0449
+    ],
+    "rrec_copy": [
+      0.0506,
+      0.0485,
+      0.0436,
+      0.0472,
+      0.0492
+    ]
+  },
+  "mux_copy_median_seconds": {
+    "matroska": 0.0523,
+    "rrec": 0.0485
+  },
+  "mux_copy_time_ratio": 0.9273,
+  "bytes": {
+    "matroska": 4860909,
+    "rrec": 5122581
+  },
+  "byte_ratio": 1.0538,
+  "end_to_end_samples_seconds": {
+    "matroska_record": [
+      0.3534,
+      0.376,
+      0.3488
+    ],
+    "rrec_record": [
+      0.3564,
+      0.3606,
+      0.3507
+    ]
+  },
+  "end_to_end_median_seconds": {
+    "matroska": 0.3534,
+    "rrec": 0.3564
+  },
+  "end_to_end_time_ratio": 1.0085,
+  "threshold": 1.1
+}

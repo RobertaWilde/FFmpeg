@@ -1,0 +1,2 @@
+FAIL tmpfs-enospc-and-fallback: packet DTS order across primary/fallback is not monotonic
+REPORT /home/dev/feedback/uid82167/artifacts/rrec-verify/disk-direct3/disk-report.json passed=0 failed=1

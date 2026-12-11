@@ -1212,6 +1212,17 @@ Note that the SCC format does not support all of the possible CC extensions
 that can be stored in RCWT (such as EIA-708).
 @end itemize
 
+@anchor{rrecdec}
+@section rrec
+
+Demux RREC robust recording files written by the @ref{rrec,,rrec muxer}.
+The demuxer reads stream descriptors and sequential packet records.  Periodic
+block indexes and the final master directory are validated by the repository
+checker, but playback does not require the final trailer: files killed during
+recording or truncated at the tail can still be opened and all complete packet
+records before the damage are delivered.  Remuxing such a file creates a
+clean indexed copy.
+
 @section sacd
 
 Super Audio CD (SACD) demuxer.

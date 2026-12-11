@@ -1,0 +1,54 @@
+{
+  "uid": "82167",
+  "ffmpeg": "/home/dev/feedback/uid82167/ffmpeg",
+  "ffprobe": "/home/dev/feedback/uid82167/ffprobe",
+  "work_dir": "/home/dev/feedback/uid82167/artifacts/rrec-verify/fate-run",
+  "elapsed_seconds": 13.274,
+  "passed": 2,
+  "failed": 3,
+  "results": [
+    {
+      "name": "basic-roundtrip-index",
+      "status": "fail",
+      "seconds": 0.083,
+      "error": "'streams'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/feedback/uid82167/tests/rrec_check.py\", line 373, in check\n    detail = function() or {}\n             ~~~~~~~~^^\n  File \"/home/dev/feedback/uid82167/tests/rrec_check.py\", line 413, in test_basic_roundtrip\n    types = {stream.get(\"codec_type\"): stream for stream in probe[\"streams\"]}\n                                                            ~~~~~^^^^^^^^^^^\nKeyError: 'streams'\n"
+    },
+    {
+      "name": "crash-kill-and-truncation-repair",
+      "status": "fail",
+      "seconds": 1.462,
+      "error": "decode failed for /home/dev/feedback/uid82167/artifacts/rrec-verify/fate-run/recovery/killed.rrec: [vost#0:0 @ 0x591f34cc1a80] Automatic encoder selection failed Default encoder for format null (codec wrapped_avframe) is probably disabled. Please choose an encoder manually.\n[vost#0:0 @ 0x591f34cc1a80] Error selecting an encoder\nError opening output file -.\nError opening output files: Encoder not found\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/feedback/uid82167/tests/rrec_check.py\", line 373, in check\n    detail = function() or {}\n             ~~~~~~~~^^\n  File \"/home/dev/feedback/uid82167/tests/rrec_check.py\", line 483, in test_crash_and_truncation_recovery\n    assert_decode(self.ffmpeg, crashed, timeout=180)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dev/feedback/uid82167/tests/rrec_check.py\", line 91, in assert_decode\n    raise CheckFailure(f\"decode failed for {path}: {result.stderr[-8000:]}\")\nCheckFailure: decode failed for /home/dev/feedback/uid82167/artifacts/rrec-verify/fate-run/recovery/killed.rrec: [vost#0:0 @ 0x591f34cc1a80] Automatic encoder selection failed Default encoder for format null (codec wrapped_avframe) is probably disabled. Please choose an encoder manually.\n[vost#0:0 @ 0x591f34cc1a80] Error selecting an encoder\nError opening output file -.\nError opening output files: Encoder not found\n\n"
+    },
+    {
+      "name": "concurrent-writers-and-lock",
+      "status": "pass",
+      "seconds": 11.593,
+      "detail": {
+        "distinct_packets": [
+          133,
+          133
+        ],
+        "same_path_contender_rc": 245,
+        "shared_packets": 395,
+        "lock_reused_after_exit": true
+      }
+    },
+    {
+      "name": "write-limit-recovery",
+      "status": "fail",
+      "seconds": 0.134,
+      "error": "repair after write limit failed: [out#0/rrec @ 0x5f563ecc1a00] Output file does not contain any stream\nError opening output file /home/dev/feedback/uid82167/artifacts/rrec-verify/fate-run/disk-rlimit/rlimit-repaired.rrec.\nError opening output files: Invalid argument\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/feedback/uid82167/tests/rrec_check.py\", line 373, in check\n    detail = function() or {}\n             ~~~~~~~~^^\n  File \"/home/dev/feedback/uid82167/tests/rrec_check.py\", line 617, in test_rlimit_write_failure\n    raise CheckFailure(f\"repair after write limit failed: {repair.stderr[-8000:]}\")\nCheckFailure: repair after write limit failed: [out#0/rrec @ 0x5f563ecc1a00] Output file does not contain any stream\nError opening output file /home/dev/feedback/uid82167/artifacts/rrec-verify/fate-run/disk-rlimit/rlimit-repaired.rrec.\nError opening output files: Invalid argument\n\n"
+    },
+    {
+      "name": "performance-overhead",
+      "status": "pass",
+      "seconds": 0.0,
+      "detail": {
+        "skipped": "FATE mode runs functional checks; use --long/normal for benchmark"
+      }
+    }
+  ]
+}

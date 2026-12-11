@@ -1,0 +1,6 @@
+PASS basic-roundtrip-index (0.187s) {"rrec_bytes": 160135, "packets": 198, "index_entries": 198, "blocks": 13, "copied_packets": 198, "mkv_duration": "6.160000"}
+PASS crash-kill-and-truncation-repair (1.595s) {"killed_bytes": 46546, "recovered_packet_counts": {"video": 48, "audio": 16}, "repaired_packets": 64, "truncated_original_bytes": 160135, "truncated_repaired_packets": 133, "crash_index_errors": [], "crash_unindexed_packets": 0}
+PASS concurrent-writers-and-lock (11.599s) {"distinct_packets": [133, 133], "same_path_contender_rc": 245, "shared_packets": 395, "lock_reused_after_exit": true}
+PASS write-limit-recovery (0.138s) {"process_rc": 229, "bytes": 262144, "video_packets_recovered": 238, "repaired_packets": 314}
+PASS performance-overhead (3.821s) {"mux_copy_samples_seconds": {"matroska_copy": [0.0532, 0.0527, 0.0496, 0.0523, 0.0449], "rrec_copy": [0.0506, 0.0485, 0.0436, 0.0472, 0.0492]}, "mux_copy_median_seconds": {"matroska": 0.0523, "rrec": 0.0485}, "mux_copy_time_ratio": 0.9273, "bytes": {"matroska": 4860909, "rrec": 5122581}, "byte_ratio": 1.0538, "end_to_end_samples_seconds": {"matroska_record": [0.3534, 0.376, 0.3488], "rrec_record": [0.3564, 0.3606, 0.3507]}, "end_to_end_median_seconds": {"matroska": 0.3534, "rrec": 0.3564}, "end
+REPORT artifacts/rrec-verify/full-report.json passed=5 failed=0
