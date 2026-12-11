@@ -1,0 +1,24 @@
+{
+  "tool": "tools/avsync_align.py",
+  "model": {
+    "offset_s_per_s": 0.001,
+    "intercept_s": -8.881784197001252e-16,
+    "inlier_count": 2868,
+    "sample_count": 2881,
+    "outlier_threshold_s": 0.002
+  },
+  "fps": 30.0,
+  "threshold_frames": 1.0,
+  "max_abs_residual_frames": 6.0,
+  "jitter_events": [
+    {
+      "start_s": 7200.0,
+      "end_s": 7260.0,
+      "sample_count": 13,
+      "max_abs_residual_frames": 6.0,
+      "recovered_at_s": 7265.0
+    }
+  ],
+  "post_recovery_max_abs_residual_frames": 0.0,
+  "recovered": true
+}

@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "one_hour_linear_residual_frames_at_30fps": 0.0,
+  "four_hour_linear_residual_frames_at_30fps": 0.0,
+  "offset_case_residual_frames": 0.0,
+  "four_hour_packet_rounding_max_s": 0.0003333333333333333,
+  "one_hour_decimal_scale_error_s": 1.0440359640359641e-13,
+  "four_hour_decimal_scale_error_s": 4.1761438561438563e-13,
+  "frame_duration_s": 0.03333333333333333,
+  "segment_count": 60,
+  "four_hour_segment_count": 240,
+  "first_drift_segment_index": 0,
+  "one_hour_max_drift_frames": 108.0,
+  "four_hour_max_drift_frames": 432.0,
+  "aligned_segment_max_frames": 0.0,
+  "four_hour_aligned_segment_max_frames": 0.0,
+  "jitter_recovery": {
+    "tool": "tools/avsync_align.py",
+    "model": {
+      "offset_s_per_s": 0.001,
+      "intercept_s": -8.881784197001252e-16,
+      "inlier_count": 2868,
+      "sample_count": 2881,
+      "outlier_threshold_s": 0.002
+    },
+    "fps": 30.0,
+    "threshold_frames": 1.0,
+    "max_abs_residual_frames": 6.0,
+    "jitter_events": [
+      {
+        "start_s": 7200.0,
+        "end_s": 7260.0,
+        "sample_count": 13,
+        "max_abs_residual_frames": 6.0,
+        "recovered_at_s": 7265.0
+      }
+    ],
+    "post_recovery_max_abs_residual_frames": 0.0,
+    "recovered": true
+  }
+}

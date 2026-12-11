@@ -1,0 +1,648 @@
+{
+  "uid": "82147",
+  "requirements": {
+    "chains": [
+      "record",
+      "push",
+      "replay"
+    ],
+    "max_abs_deviation_frames": 1.0,
+    "record_plus_push_overhead_limit": 1.2,
+    "network_jitter_recovery": true,
+    "continuous_hours": 4,
+    "interrupted_file_repair": true
+  },
+  "case": {
+    "duration_s": 60,
+    "fps": 30,
+    "width": 128,
+    "height": 96,
+    "injected_offsets_ms": {
+      "record": 0,
+      "push": 250,
+      "replay": -150
+    },
+    "drift": "30 fps frames tagged as 30000/1001",
+    "workdir": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9"
+  },
+  "baseline": {
+    "record": {
+      "max_abs_frames": 1.769999999999925,
+      "first_offset_s": 0.0,
+      "last_offset_s": 0.0589999999999975,
+      "segments": {
+        "segment_count": 6,
+        "exceeding_count": 3,
+        "first_exceed_segment": {
+          "segment_index": 3,
+          "start_s": 30.0,
+          "end_s": 40.0,
+          "event_count": 10,
+          "first_offset_s": 0.03,
+          "last_offset_s": 0.039,
+          "max_abs_offset_s": 0.039,
+          "max_abs_frames": 1.17,
+          "slope_s_per_event": 0.001,
+          "threshold_frames": 1.0,
+          "within_threshold": false
+        },
+        "worst_segment": {
+          "segment_index": 5,
+          "start_s": 50.0,
+          "end_s": 60.0,
+          "event_count": 10,
+          "first_offset_s": 0.05,
+          "last_offset_s": 0.059,
+          "max_abs_offset_s": 0.059,
+          "max_abs_frames": 1.77,
+          "slope_s_per_event": 0.001,
+          "threshold_frames": 1.0,
+          "within_threshold": false
+        }
+      }
+    },
+    "push": {
+      "max_abs_frames": 9.269999999999925,
+      "first_offset_s": 0.25,
+      "last_offset_s": 0.3089999999999975,
+      "segments": {
+        "segment_count": 6,
+        "exceeding_count": 6,
+        "first_exceed_segment": {
+          "segment_index": 0,
+          "start_s": 0.0,
+          "end_s": 10.0,
+          "event_count": 10,
+          "first_offset_s": 0.25,
+          "last_offset_s": 0.259,
+          "max_abs_offset_s": 0.259,
+          "max_abs_frames": 7.77,
+          "slope_s_per_event": 0.001,
+          "threshold_frames": 1.0,
+          "within_threshold": false
+        },
+        "worst_segment": {
+          "segment_index": 5,
+          "start_s": 50.0,
+          "end_s": 60.0,
+          "event_count": 10,
+          "first_offset_s": 0.3,
+          "last_offset_s": 0.309,
+          "max_abs_offset_s": 0.309,
+          "max_abs_frames": 9.27,
+          "slope_s_per_event": 0.001,
+          "threshold_frames": 1.0,
+          "within_threshold": false
+        }
+      }
+    },
+    "replay": {
+      "max_abs_frames": 4.5,
+      "first_offset_s": -0.15,
+      "last_offset_s": -0.0910000000000025,
+      "segments": {
+        "segment_count": 6,
+        "exceeding_count": 6,
+        "first_exceed_segment": {
+          "segment_index": 0,
+          "start_s": 0.0,
+          "end_s": 10.0,
+          "event_count": 10,
+          "first_offset_s": -0.15,
+          "last_offset_s": -0.141,
+          "max_abs_offset_s": 0.15,
+          "max_abs_frames": 4.5,
+          "slope_s_per_event": 0.001,
+          "threshold_frames": 1.0,
+          "within_threshold": false
+        },
+        "worst_segment": {
+          "segment_index": 0,
+          "start_s": 0.0,
+          "end_s": 10.0,
+          "event_count": 10,
+          "first_offset_s": -0.15,
+          "last_offset_s": -0.141,
+          "max_abs_offset_s": 0.15,
+          "max_abs_frames": 4.5,
+          "slope_s_per_event": 0.001,
+          "threshold_frames": 1.0,
+          "within_threshold": false
+        }
+      }
+    }
+  },
+  "aligned": {
+    "record": {
+      "max_abs_frames": 0.0,
+      "first_offset_s": 0.0,
+      "last_offset_s": 0.0,
+      "matched": 60,
+      "segments": {
+        "segment_count": 6,
+        "exceeding_count": 0,
+        "first_exceed_segment": null,
+        "worst_segment": {
+          "segment_index": 0,
+          "start_s": 0.0,
+          "end_s": 10.0,
+          "event_count": 10,
+          "first_offset_s": 0.0,
+          "last_offset_s": 0.0,
+          "max_abs_offset_s": 0.0,
+          "max_abs_frames": 0.0,
+          "slope_s_per_event": 0.0,
+          "threshold_frames": 1.0,
+          "within_threshold": true
+        }
+      }
+    },
+    "push": {
+      "max_abs_frames": 0.0,
+      "first_offset_s": 0.0,
+      "last_offset_s": 0.0,
+      "matched": 60,
+      "segments": {
+        "segment_count": 6,
+        "exceeding_count": 0,
+        "first_exceed_segment": null,
+        "worst_segment": {
+          "segment_index": 0,
+          "start_s": 0.0,
+          "end_s": 10.0,
+          "event_count": 10,
+          "first_offset_s": 0.0,
+          "last_offset_s": 0.0,
+          "max_abs_offset_s": 0.0,
+          "max_abs_frames": 0.0,
+          "slope_s_per_event": 0.0,
+          "threshold_frames": 1.0,
+          "within_threshold": true
+        }
+      }
+    },
+    "replay": {
+      "max_abs_frames": 0.0,
+      "first_offset_s": 0.0,
+      "last_offset_s": 0.0,
+      "matched": 60,
+      "segments": {
+        "segment_count": 6,
+        "exceeding_count": 0,
+        "first_exceed_segment": null,
+        "worst_segment": {
+          "segment_index": 0,
+          "start_s": 0.0,
+          "end_s": 10.0,
+          "event_count": 10,
+          "first_offset_s": 0.0,
+          "last_offset_s": 0.0,
+          "max_abs_offset_s": 0.0,
+          "max_abs_frames": 0.0,
+          "slope_s_per_event": 0.0,
+          "threshold_frames": 1.0,
+          "within_threshold": true
+        }
+      }
+    }
+  },
+  "cross_chain": {
+    "matched_events": 60,
+    "max_abs_spread_s": 0.4,
+    "max_abs_spread_ms": 400.0,
+    "initial_spread_ms": 400.0
+  },
+  "tool": {
+    "tool": "tools/avsync_align.py",
+    "spec": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/chains.json",
+    "output_dir": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/aligned",
+    "fps": 30.0,
+    "threshold_frames": 1.0,
+    "chains": [
+      {
+        "name": "record",
+        "video": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/video-drift.mkv",
+        "audio": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/audio.mka",
+        "output": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/aligned/record.mkv",
+        "correct": "video",
+        "alignment": {
+          "scale": "1000/1001",
+          "scale_float": 0.999000999000999,
+          "offset_s": "0",
+          "offset_seconds": 0.0,
+          "target_start_s": "0",
+          "target_end_s": "3003/50",
+          "reference_start_s": "0",
+          "reference_end_s": "60"
+        },
+        "planned_max_uncorrected_frames": 1.8,
+        "planned_max_corrected_residual_frames": 0.0,
+        "segments_exceeding_threshold": 3,
+        "plan_elapsed_s": 0.039928755000119054,
+        "command": [
+          "/home/dev/build-82147/ffmpeg",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-loglevel",
+          "error",
+          "-copyts",
+          "-itsscale",
+          "0.99900099900099903",
+          "-i",
+          "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/video-drift.mkv",
+          "-i",
+          "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/audio.mka",
+          "-map",
+          "0:v:0",
+          "-map",
+          "1:a:0",
+          "-c",
+          "copy",
+          "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/aligned/record.mkv"
+        ],
+        "output_bytes": 473351,
+        "output_stream_types": [
+          "video",
+          "audio"
+        ],
+        "output_duration_s": 60.02133,
+        "elapsed_s": 0.19571371800020643
+      },
+      {
+        "name": "push",
+        "video": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/video-push.mkv",
+        "audio": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/audio.mka",
+        "output": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/aligned/push.mkv",
+        "correct": "video",
+        "alignment": {
+          "scale": "1000/1001",
+          "scale_float": 0.999000999000999,
+          "offset_s": "-250/1001",
+          "offset_seconds": -0.24975024975024976,
+          "target_start_s": "1/4",
+          "target_end_s": "6031/100",
+          "reference_start_s": "0",
+          "reference_end_s": "60"
+        },
+        "planned_max_uncorrected_frames": 9.3,
+        "planned_max_corrected_residual_frames": 0.0,
+        "segments_exceeding_threshold": 6,
+        "plan_elapsed_s": 0.035110884999994596,
+        "command": [
+          "/home/dev/build-82147/ffmpeg",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-loglevel",
+          "error",
+          "-copyts",
+          "-itsoffset",
+          "-0.25",
+          "-itsscale",
+          "0.99900099900099903",
+          "-i",
+          "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/video-push.mkv",
+          "-i",
+          "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/audio.mka",
+          "-map",
+          "0:v:0",
+          "-map",
+          "1:a:0",
+          "-c",
+          "copy",
+          "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/aligned/push.mkv"
+        ],
+        "output_bytes": 473351,
+        "output_stream_types": [
+          "video",
+          "audio"
+        ],
+        "output_duration_s": 60.02133,
+        "elapsed_s": 0.18883921699989514
+      },
+      {
+        "name": "replay",
+        "video": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/video-drift.mkv",
+        "audio": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/audio-replay.mkv",
+        "output": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/aligned/replay.mkv",
+        "correct": "video",
+        "alignment": {
+          "scale": "1000/1001",
+          "scale_float": 0.999000999000999,
+          "offset_s": "3/20",
+          "offset_seconds": 0.15,
+          "target_start_s": "0",
+          "target_end_s": "3003/50",
+          "reference_start_s": "3/20",
+          "reference_end_s": "1203/20"
+        },
+        "planned_max_uncorrected_frames": 4.5,
+        "planned_max_corrected_residual_frames": 0.0,
+        "segments_exceeding_threshold": 6,
+        "plan_elapsed_s": 0.037801986000204124,
+        "command": [
+          "/home/dev/build-82147/ffmpeg",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-loglevel",
+          "error",
+          "-copyts",
+          "-itsoffset",
+          "0.15015000000000001",
+          "-itsscale",
+          "0.99900099900099903",
+          "-i",
+          "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/video-drift.mkv",
+          "-i",
+          "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/audio-replay.mkv",
+          "-map",
+          "0:v:0",
+          "-map",
+          "1:a:0",
+          "-c",
+          "copy",
+          "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/aligned/replay.mkv"
+        ],
+        "output_bytes": 473353,
+        "output_stream_types": [
+          "video",
+          "audio"
+        ],
+        "output_duration_s": 60.17133,
+        "elapsed_s": 0.20065612000007604
+      }
+    ],
+    "passed": true
+  },
+  "jitter": {
+    "tool": "tools/avsync_align.py",
+    "model": {
+      "offset_s_per_s": 0.001,
+      "intercept_s": -8.881784197001252e-16,
+      "inlier_count": 2868,
+      "sample_count": 2881,
+      "outlier_threshold_s": 0.002
+    },
+    "fps": 30.0,
+    "threshold_frames": 1.0,
+    "max_abs_residual_frames": 6.0,
+    "jitter_events": [
+      {
+        "start_s": 7200.0,
+        "end_s": 7260.0,
+        "sample_count": 13,
+        "max_abs_residual_frames": 6.0,
+        "recovered_at_s": 7265.0
+      }
+    ],
+    "post_recovery_max_abs_residual_frames": 0.0,
+    "recovered": true
+  },
+  "repair": {
+    "tool_report": {
+      "tool": "tools/avsync_align.py",
+      "input": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/interrupted.mkv",
+      "output": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/repaired.mkv",
+      "input_bytes": 284010,
+      "output_bytes": 285753,
+      "recovered_duration_s": 36.22399,
+      "output_stream_types": [
+        "video",
+        "audio"
+      ],
+      "packet_counts": {
+        "0": 1086,
+        "1": 1698
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "command": [
+            "/home/dev/build-82147/ffmpeg",
+            "-hide_banner",
+            "-nostdin",
+            "-y",
+            "-loglevel",
+            "error",
+            "-err_detect",
+            "ignore_err",
+            "-fflags",
+            "+genpts+discardcorrupt",
+            "-i",
+            "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/interrupted.mkv",
+            "-map",
+            "0",
+            "-c",
+            "copy",
+            "-avoid_negative_ts",
+            "make_zero",
+            "-max_interleave_delta",
+            "0",
+            "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/repaired.mkv"
+          ],
+          "stderr_tail": "[in#0/matroska,webm @ 0x59eb05964b80] File ended prematurely\n",
+          "recovered": true
+        }
+      ],
+      "repaired": true
+    },
+    "repaired_duration_s": 36.22399,
+    "measure": {
+      "video_events": 37,
+      "audio_events": 37,
+      "matched": 37,
+      "first_offset_s": 0.0,
+      "last_offset_s": 0.0,
+      "max_abs_offset_s": 0.0,
+      "max_abs_frames": 0.0,
+      "linear_slope_s_per_event": 0.0,
+      "offsets_s": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_times_s": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0,
+        20.0,
+        21.0,
+        22.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0,
+        27.0,
+        28.0,
+        29.0,
+        30.0,
+        31.0,
+        32.0,
+        33.0,
+        34.0,
+        35.0,
+        36.0
+      ]
+    },
+    "segments": {
+      "segment_count": 4,
+      "exceeding_count": 0,
+      "first_exceed_segment": null,
+      "worst_segment": {
+        "segment_index": 0,
+        "start_s": 0.0,
+        "end_s": 10.0,
+        "event_count": 10,
+        "first_offset_s": 0.0,
+        "last_offset_s": 0.0,
+        "max_abs_offset_s": 0.0,
+        "max_abs_frames": 0.0,
+        "slope_s_per_event": 0.0,
+        "threshold_frames": 1.0,
+        "within_threshold": true
+      }
+    }
+  },
+  "selftest": {
+    "status": "ok",
+    "one_hour_linear_residual_frames_at_30fps": 0.0,
+    "four_hour_linear_residual_frames_at_30fps": 0.0,
+    "offset_case_residual_frames": 0.0,
+    "four_hour_packet_rounding_max_s": 0.0003333333333333333,
+    "one_hour_decimal_scale_error_s": 1.0440359640359641e-13,
+    "four_hour_decimal_scale_error_s": 4.1761438561438563e-13,
+    "frame_duration_s": 0.03333333333333333,
+    "segment_count": 60,
+    "four_hour_segment_count": 240,
+    "first_drift_segment_index": 0,
+    "one_hour_max_drift_frames": 108.0,
+    "four_hour_max_drift_frames": 432.0,
+    "aligned_segment_max_frames": 0.0,
+    "four_hour_aligned_segment_max_frames": 0.0,
+    "jitter_recovery": {
+      "tool": "tools/avsync_align.py",
+      "model": {
+        "offset_s_per_s": 0.001,
+        "intercept_s": -8.881784197001252e-16,
+        "inlier_count": 2868,
+        "sample_count": 2881,
+        "outlier_threshold_s": 0.002
+      },
+      "fps": 30.0,
+      "threshold_frames": 1.0,
+      "max_abs_residual_frames": 6.0,
+      "jitter_events": [
+        {
+          "start_s": 7200.0,
+          "end_s": 7260.0,
+          "sample_count": 13,
+          "max_abs_residual_frames": 6.0,
+          "recovered_at_s": 7265.0
+        }
+      ],
+      "post_recovery_max_abs_residual_frames": 0.0,
+      "recovered": true
+    }
+  },
+  "budget": {
+    "runs": 5,
+    "baseline_record_plus_push": {
+      "median_s": 0.268144244000041,
+      "min_s": 0.25545832800003154,
+      "max_s": 0.26956622500006233,
+      "times_s": [
+        0.2677922309999303,
+        0.26925495599994065,
+        0.25545832800003154,
+        0.268144244000041,
+        0.26956622500006233
+      ]
+    },
+    "aligned_record_plus_push": {
+      "median_s": 0.2722473960000116,
+      "min_s": 0.25532921399985753,
+      "max_s": 0.27674650199992357,
+      "times_s": [
+        0.2742568270000447,
+        0.2722473960000116,
+        0.25532921399985753,
+        0.26578664299972843,
+        0.27674650199992357
+      ]
+    },
+    "paired_ratios": [
+      1.024140341846273,
+      1.0111137787193474,
+      0.9994945790133959,
+      0.9912077135606453,
+      1.0266364118867621
+    ],
+    "median_paired_ratio": 1.0111137787193474,
+    "record_plus_push_ratio": 1.0111137787193474
+  },
+  "checks": {
+    "matched_events": true,
+    "three_chains_within_one_frame": true,
+    "cross_chain_spread_about_400ms": true,
+    "record_plus_push_within_1_2x": true,
+    "jitter_recovery": true,
+    "four_hour_model": true,
+    "interrupted_file_repair": true,
+    "tool_pass": true
+  },
+  "passed": true
+}

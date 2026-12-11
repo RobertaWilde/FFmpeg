@@ -1,0 +1,48 @@
+{
+  "tool": "tools/avsync_align.py",
+  "input": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/interrupted.mkv",
+  "output": "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/repaired.mkv",
+  "input_bytes": 284010,
+  "output_bytes": 285753,
+  "recovered_duration_s": 36.22399,
+  "output_stream_types": [
+    "video",
+    "audio"
+  ],
+  "packet_counts": {
+    "0": 1086,
+    "1": 1698
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "returncode": 0,
+      "command": [
+        "/home/dev/build-82147/ffmpeg",
+        "-hide_banner",
+        "-nostdin",
+        "-y",
+        "-loglevel",
+        "error",
+        "-err_detect",
+        "ignore_err",
+        "-fflags",
+        "+genpts+discardcorrupt",
+        "-i",
+        "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/interrupted.mkv",
+        "-map",
+        "0",
+        "-c",
+        "copy",
+        "-avoid_negative_ts",
+        "make_zero",
+        "-max_interleave_delta",
+        "0",
+        "/home/dev/build-82147/check-work/avsync-three-gwbpppo9/repaired.mkv"
+      ],
+      "stderr_tail": "[in#0/matroska,webm @ 0x59eb05964b80] File ended prematurely\n",
+      "recovered": true
+    }
+  ],
+  "repaired": true
+}
